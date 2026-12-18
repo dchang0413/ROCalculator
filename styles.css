@@ -9,19 +9,73 @@ body {
     display: none;
 }
 
+.el-input-number.no-controls {
+  width: 100%;
+}
+
 .no-controls .el-input-number__increase,
 .no-controls .el-input-number__decrease {
   display: none;
 }
 
 .no-controls .el-input__inner {
-    padding-left: 10;
+    padding-left: 10px;
     padding-right: 0;
     text-align: left;
 }
 
 .el-row {
     margin-bottom: 2px;
+}
+
+.field-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 12px;
+    min-height: 40px;
+    padding: 2px 6px;
+    margin-bottom: 2px;
+}
+
+.field-pair {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 1 calc(50% - 6px);
+    min-width: 0;
+}
+
+.field-label {
+    white-space: nowrap;
+}
+
+.field-control {
+    flex: 1;
+    min-width: 0;
+}
+
+.field-control .el-select {
+    width: 100%;
+}
+
+.filter-row.el-row--flex {
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 6px 12px;
+}
+
+.filter-row > .el-row,
+.filter-row > .el-col {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+    margin-bottom: 0;
+}
+
+.filter-row > .el-row {
+    min-width: 240px;
 }
 
 .el-col {

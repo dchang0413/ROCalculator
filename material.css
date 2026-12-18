@@ -1,0 +1,230 @@
+/*
+ * Material feel for the existing layout, keeping the original colors.
+ * Only typography, radii, shadows and transitions change here: no colors, padding,
+ * border width or height overrides, so every row keeps its size and the
+ * fixed-height scroll containers in styles.css stay correct.
+ */
+
+:root {
+    --md-elev-1: 0 1px 2px rgba(20, 24, 40, .22), 0 1px 3px 1px rgba(20, 24, 40, .10);
+    --md-elev-2: 0 1px 2px rgba(20, 24, 40, .24), 0 2px 6px 2px rgba(20, 24, 40, .12);
+    --md-elev-3: 0 4px 8px 3px rgba(20, 24, 40, .12), 0 1px 3px rgba(20, 24, 40, .24);
+
+    --md-font: "Roboto", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- typography ---------- */
+body,
+button,
+input,
+select,
+textarea,
+.el-button,
+.el-input__inner,
+.el-select-dropdown__item,
+.el-dialog,
+.el-tooltip__popper,
+.skillnametext {
+    font-family: var(--md-font);
+}
+
+.ROCalTitle .effectline {
+    font-weight: 500;
+}
+
+/* Roboto runs slightly wider than the old font; keeps narrow headers on one line. */
+.titlebox {
+    letter-spacing: -.2px;
+}
+
+.el-dialog__title {
+    font-size: 22px;
+    font-weight: 400;
+}
+
+* {
+    scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #B9BDCC;
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ---------- elevation ---------- */
+.ROCalTitle {
+    box-shadow: var(--md-elev-2);
+    position: relative;
+    z-index: 2;
+}
+
+/* ---------- shapes ---------- */
+.titlebox {
+    border-radius: 12px 12px 4px 4px;
+}
+
+.subtitlebox,
+.statusbox,
+.optionbox,
+.optionsubbox,
+.statussavebox,
+.previeweffectbox,
+.previeweffectbox2,
+.previeweffectbox3,
+.paginationbox,
+.skilltag,
+.ElementRowColTitle {
+    border-radius: 8px;
+}
+
+.boxborder {
+    border-radius: 12px;
+}
+
+/* Effect sections: a rounded header div followed by v-for body rows; close the last row. */
+div.bg-purple-light4:not(.rounded-0) ~ :last-child,
+div.bg-purple-light5:not(.rounded-0) ~ :last-child,
+div.bg-green-light2:not(.rounded-0) ~ :last-child,
+div.bg-red-light2:not(.rounded-0) ~ :last-child,
+div.bg-pink-light2:not(.rounded-0) ~ :last-child,
+div.bg-orange-light2:not(.rounded-0) ~ :last-child {
+    border-radius: 0 0 25px 25px;
+    overflow: hidden;
+}
+
+.el-col {
+    border-radius: 6px;
+}
+
+/* ---------- buttons ---------- */
+.el-button {
+    border-radius: 20px;
+    transition: background-color .15s, box-shadow .15s, color .15s, border-color .15s;
+}
+
+.el-button--mini,
+.el-button--small {
+    border-radius: 16px;
+}
+
+.el-button--primary:hover,
+.el-button--success:hover,
+.el-button--warning:hover,
+.el-button--danger:hover,
+.el-button--info:hover {
+    box-shadow: var(--md-elev-1);
+}
+
+.el-button.is-disabled,
+.el-button.is-disabled:hover {
+    box-shadow: none;
+}
+
+.el-button:focus-visible {
+    outline: 2px solid #409EFF;
+    outline-offset: 2px;
+}
+
+/* ---------- text fields ---------- */
+.el-input__inner,
+.el-textarea__inner {
+    border-radius: 8px;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.el-input__inner:focus,
+.el-textarea__inner:focus,
+.el-select .el-input.is-focus .el-input__inner {
+    box-shadow: 0 0 0 3px rgba(64, 158, 255, .18);
+}
+
+.el-input-group__prepend {
+    border-radius: 8px 0 0 8px;
+}
+
+.el-input-group__append {
+    border-radius: 0 8px 8px 0;
+}
+
+.el-input-group--prepend .el-input__inner {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.el-input-group--append .el-input__inner {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+/* ---------- dropdowns, tooltips, popovers ---------- */
+.el-select-dropdown,
+.el-popover,
+.el-picker-panel {
+    border-radius: 8px;
+    box-shadow: var(--md-elev-2);
+}
+
+.el-tooltip__popper {
+    border-radius: 6px;
+}
+
+/* ---------- toggles ---------- */
+.el-checkbox-button:first-child .el-checkbox-button__inner {
+    border-radius: 16px 0 0 16px;
+}
+
+.el-checkbox-button:last-child .el-checkbox-button__inner {
+    border-radius: 0 16px 16px 0;
+}
+
+/* ---------- dialogs ---------- */
+.el-dialog {
+    border-radius: 28px;
+    box-shadow: var(--md-elev-3);
+    overflow: hidden;
+}
+
+/* ---------- tabs ---------- */
+.el-tabs--border-card {
+    border-radius: 12px;
+    box-shadow: var(--md-elev-1);
+    overflow: hidden;
+}
+
+/* ---------- tables ---------- */
+.el-table {
+    border-radius: 12px;
+}
+
+.compareTable table {
+    border-radius: 12px;
+}
+
+/* ---------- pagination (Element and bootstrap-vue) ---------- */
+.pagination .page-item:first-child .page-link {
+    border-radius: 16px 0 0 16px;
+}
+
+.pagination .page-item:last-child .page-link {
+    border-radius: 0 16px 16px 0;
+}
+
+/* ---------- misc ---------- */
+.el-tag {
+    border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

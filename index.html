@@ -1,14 +1,9 @@
+<!DOCTYPE html>
 <html lang="en" style="font-family: sans-serif" font-family="sans-serif">
 
 <head>
     <meta charset="utf-8" />
     <title>iRO Wiki Calculator</title>
-    <!--
-    <script src="https://unpkg.com/vue"></script>
-    <link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">
-    <script src="https://unpkg.com/element-ui/lib/index.js"></script>
-    <script src="https://unpkg.com/linq"></script>
-    -->
     <link href='https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css' rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/2.6.10/vue.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/element-ui/2.13.2/index.js"></script>
@@ -17,7 +12,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vue-clipboard2/0.3.1/vue-clipboard.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.20/lodash.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/js-base64@3.6.0/base64.min.js"></script>
-    <script src="https://unpkg.com/bootstrap-vue@latest/dist/bootstrap-vue.js"></script>
+    <script src="https://unpkg.com/bootstrap-vue@2.23.1/dist/bootstrap-vue.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/core.min.js"
         integrity="sha512-XV6Atywd9O/oxwyzpbw3HX6KuHroyHe7bWfHAWR6K+FQCu8g98hmj3u7r+7wK42OZlugD/QhB/VfogqTCTWq1w=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -41,6 +36,13 @@
         fileref.type = "text/css";
         fileref.href = filename;
         document.getElementsByTagName("head")[0].appendChild(fileref)
+
+        for (const href of ["https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap", "./material.css?" + timestamp]) {
+            const link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.href = href;
+            document.head.appendChild(link);
+        }
     </script>
 </head>
 
@@ -2690,7 +2692,7 @@
             <span slot="title">Saved/Preset Equip</span>
             <el-row :gutter="6">
                 <div class="statusbox titlebox" style="padding: 5px 5px;">
-                    <el-row :gutter="4" type="flex" align="middle" style="height:auto;">
+                    <el-row class="filter-row" :gutter="4" type="flex" align="middle" style="height:auto;">
                         <el-row class="statusbox bg-purple-light" :span="4" :gutter="4" type="flex" align="middle">
                             <el-col class="textcenter">
                                 <el-input v-model="StoreDB_SearchString" @input="onFilterEquipSearch"
@@ -2703,7 +2705,7 @@
                                 All
                             </el-button>
                         </el-col>
-                        <el-col class="textcenter" style="text-align: left;" :span="18">
+                        <el-col class="textcenter" :span="18">
                             <el-checkbox-group v-model="StoreDB_EquipFilterGroup" v-on:change="onFilterEquipPart"
                                 fill="#909399" text-color="white">
                                 <el-checkbox-button v-for="item in FilterEquipList()" :label="item.label"
@@ -5228,7 +5230,7 @@
                                                 Lv:{{enemyattribute.level}} /
                                                 {{elementtypelist[enemyattribute.elemental].label}}
                                                 {{enemyattribute.elementallevel}} /
-                                                {{sizetypelist[enemyattribute.size].label}}
+                                                {{sizetypelist[enemyattribute.size] && sizetypelist[enemyattribute.size].label}}
                                             </el-col>
                                         </el-row>
                                         <el-row class="statusbox" type="flex" align="middle" style="padding: 0% 5%;"
@@ -5979,147 +5981,122 @@
                                     </el-row>
                                     <el-row v-show="UIPanel['weaponrPanel']==true" class="bg-purple" :gutter="4"
                                         style="padding: 5px 5px;">
-                                        <el-row :gutter="4" type="flex" align="middle" justify="start">
-                                            <el-col :span="4" style="text-align: right;">
-                                                <span>MainHand</span>
-                                            </el-col>
-                                            <el-col :span="8">
-                                                <el-select value-key="id" v-model="weapon.type"
-                                                    v-on:change="onSelectedWeaponType" placeholder="Weapon Type">
-                                                    <el-option v-for="item in weapontypelist" :key="item.id"
-                                                        :label="item.label" :value="item">
-                                                    </el-option>
-                                                </el-select>
-                                            </el-col>
-                                            <el-col :span="12"
-                                                v-show="weapon.type.id=='Bows'|weapon.type.id=='Instruments'|weapon.type.id=='Whips'">
-                                                <el-row :gutter="4" type="flex" align="middle" justify="space-around">
-                                                    <el-col :span="12" style="text-align: right;">
-                                                        <span>Arrow ATK:</span>
-                                                    </el-col>
-                                                    <el-col :span="12">
-                                                        <el-input v-model.number="weapon.ArrowATK"
-                                                            placeholder="Arrow ATK">
-                                                        </el-input>
-                                                    </el-col>
-                                                </el-row>
-                                            </el-col>
-                                            <el-col :span="12" v-show="weapon.type.id=='Guns'">
-                                                <el-row :gutter="4" type="flex" align="middle" justify="space-around">
-                                                    <el-col :span="12" style="text-align: right;">
-                                                        <span>Ammo ATK:</span>
-                                                    </el-col>
-                                                    <el-col :span="12">
-                                                        <el-input v-model.number="weapon.ArrowATK"
-                                                            placeholder="Ammo ATK">
-                                                        </el-input>
-                                                    </el-col>
-                                                </el-row>
-                                            </el-col>
-                                        </el-row>
-                                        <el-row v-show="weapon.type.id!='Empty'">
-                                            <el-row class="" :gutter="4" type="flex" align="middle"
-                                                justify="space-around">
-                                                <el-col :span="4" style="text-align: right;">
-                                                    <span>Weapon Lvl</span>
-                                                </el-col>
-                                                <el-col :span="8">
-                                                    <el-select value-key="id" v-model="weapon.level"
-                                                        v-on:change="onSelectedWeaponLevel" placeholder="Weapon Lvl">
-                                                        <el-option v-for="item in weaponlevellist" :key="item.id"
+                                        <div class="field-row">
+                                            <div class="field-pair">
+                                                <span class="field-label">MainHand</span>
+                                                <div class="field-control">
+                                                    <el-select value-key="id" v-model="weapon.type"
+                                                        v-on:change="onSelectedWeaponType" placeholder="Weapon Type">
+                                                        <el-option v-for="item in weapontypelist" :key="item.id"
                                                             :label="item.label" :value="item">
                                                         </el-option>
                                                     </el-select>
-                                                </el-col>
-                                                <el-col :span="6" style="text-align: right;">
-                                                    <span>Refine</span>
-                                                </el-col>
-                                                <el-col :span="3">
-                                                    <div>
+                                                </div>
+                                            </div>
+                                            <div class="field-pair"
+                                                v-show="weapon.type.id=='Bows'|weapon.type.id=='Instruments'|weapon.type.id=='Whips'">
+                                                <span class="field-label">Arrow ATK:</span>
+                                                <div class="field-control">
+                                                    <el-input v-model.number="weapon.ArrowATK" placeholder="Arrow ATK">
+                                                    </el-input>
+                                                </div>
+                                            </div>
+                                            <div class="field-pair" v-show="weapon.type.id=='Guns'">
+                                                <span class="field-label">Ammo ATK:</span>
+                                                <div class="field-control">
+                                                    <el-input v-model.number="weapon.ArrowATK" placeholder="Ammo ATK">
+                                                    </el-input>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div v-show="weapon.type.id!='Empty'">
+                                            <div class="field-row">
+                                                <div class="field-pair">
+                                                    <span class="field-label">Weapon Lvl</span>
+                                                    <div class="field-control">
+                                                        <el-select value-key="id" v-model="weapon.level"
+                                                            v-on:change="onSelectedWeaponLevel" placeholder="Weapon Lvl">
+                                                            <el-option v-for="item in weaponlevellist" :key="item.id"
+                                                                :label="item.label" :value="item">
+                                                            </el-option>
+                                                        </el-select>
+                                                    </div>
+                                                </div>
+                                                <div class="field-pair">
+                                                    <span class="field-label">Refine</span>
+                                                    <div class="field-control">
                                                         <el-input-number v-model="weapon.refinelevel" :min="0" :max="20" :step="0" class="no-controls"
                                                             v-on:input="onChangeRefineLevel" placeholder="Refine">
                                                         </el-input-number>
                                                     </div>
-                                                </el-col>
-                                            </el-row>
-                                            <el-row v-if="this.weapon.level.id==5" class="" :gutter="4" type="flex"
-                                                align="middle" justify="space-around">
-                                                <el-col :span="4" style="text-align: right;">
-                                                    <span>Grade</span>
-                                                </el-col>
-                                                <el-col :span="8">
-                                                    <el-select value-key="id" v-model="weapon.grade"
-                                                        v-on:change="onSelectedWeaponGrade(0, weapon.grade.id)"
-                                                        placeholder="Grade">
-                                                        <el-option v-for="item in weapongradelist" :key="item.id"
-                                                            :label="item.label" :value="item">
-                                                        </el-option>
-                                                    </el-select>
-                                                </el-col>
-                                                <el-col :span="12" style="text-align: right;">
-                                                </el-col>
-                                            </el-row>
-                                            <el-row class="" :gutter="4" type="flex" align="middle" justify="start">
-                                                <el-col :span="6" style="text-align: right;">
-                                                    <span>Weapon ATK: </span>
-                                                </el-col>
-                                                <el-col :span="6">
-                                                    <el-input v-model="weapon.ATK" placeholder="Weapon ATK">
-                                                    </el-input>
-                                                </el-col>
-                                                <el-col :span="6" style="text-align: right;">
-                                                    <span>Weapon MATK: </span>
-                                                </el-col>
-                                                <el-col :span="6">
-                                                    <el-input v-model.number="weapon.MATK" placeholder="Weapon MATK">
-                                                    </el-input>
-                                                </el-col>
-                                            </el-row>
-                                            <el-row class="" :gutter="4" type="flex" align="middle" justify="start">
-                                                <el-col :span="12" style="text-align: right;">
-                                                    <span>Weapon Weight: </span>
-                                                </el-col>
-                                                <el-col :span="12">
-                                                    <el-input v-model.number="weapon.Weight" placeholder="WGT">
-                                                    </el-input>
-                                                </el-col>
-                                                <el-col
-                                                    v-if="status.classid=='ME'|status.classid=='GE'|status.classid=='RE'|status.classid=='RA'|status.classid=='MI'|status.classid=='WA'"
-                                                    :span="12" style="text-align: right;">
-                                                    <span>Cannon ATK: </span>
-                                                </el-col>
-                                                <el-col
-                                                    v-if="status.classid=='ME'|status.classid=='GE'|status.classid=='RE'|status.classid=='RA'|status.classid=='MI'|status.classid=='WA'"
-                                                    :span="12">
-                                                    <el-input v-model.number="weapon.BulletATK"
-                                                        placeholder="Cannon ATK">
-                                                    </el-input>
-                                                </el-col>
-                                                <el-col v-else :span="24">
-                                                </el-col>
-                                            </el-row>
-                                        </el-row>
-                                        <el-row v-if="TestMode" :gutter="4" type="flex" align="middle" justify="start">
-                                            <el-row :gutter="4" type="flex" align="middle" justify="space-around">
-                                                <el-col :span="12" style="text-align: right;">
-                                                    <span>Arrow ATK:</span>
-                                                </el-col>
-                                                <el-col :span="12">
+                                                </div>
+                                            </div>
+                                            <div v-if="this.weapon.level.id==5" class="field-row">
+                                                <div class="field-pair">
+                                                    <span class="field-label">Grade</span>
+                                                    <div class="field-control">
+                                                        <el-select value-key="id" v-model="weapon.grade"
+                                                            v-on:change="onSelectedWeaponGrade(0, weapon.grade.id)"
+                                                            placeholder="Grade">
+                                                            <el-option v-for="item in weapongradelist" :key="item.id"
+                                                                :label="item.label" :value="item">
+                                                            </el-option>
+                                                        </el-select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="field-row">
+                                                <div class="field-pair">
+                                                    <span class="field-label">Weapon ATK:</span>
+                                                    <div class="field-control">
+                                                        <el-input v-model="weapon.ATK" placeholder="Weapon ATK">
+                                                        </el-input>
+                                                    </div>
+                                                </div>
+                                                <div class="field-pair">
+                                                    <span class="field-label">Weapon MATK:</span>
+                                                    <div class="field-control">
+                                                        <el-input v-model.number="weapon.MATK" placeholder="Weapon MATK">
+                                                        </el-input>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="field-row">
+                                                <div class="field-pair">
+                                                    <span class="field-label">Weapon Weight:</span>
+                                                    <div class="field-control">
+                                                        <el-input v-model.number="weapon.Weight" placeholder="WGT">
+                                                        </el-input>
+                                                    </div>
+                                                </div>
+                                                <div class="field-pair"
+                                                    v-if="status.classid=='ME'|status.classid=='GE'|status.classid=='RE'|status.classid=='RA'|status.classid=='MI'|status.classid=='WA'">
+                                                    <span class="field-label">Cannon ATK:</span>
+                                                    <div class="field-control">
+                                                        <el-input v-model.number="weapon.BulletATK"
+                                                            placeholder="Cannon ATK">
+                                                        </el-input>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div v-if="TestMode" class="field-row">
+                                            <div class="field-pair">
+                                                <span class="field-label">Arrow ATK:</span>
+                                                <div class="field-control">
                                                     <el-input v-model.number="weapon.ArrowATK" placeholder="Arrow ATK">
                                                     </el-input>
-                                                </el-col>
-                                            </el-row>
-                                            <el-row :gutter="4" type="flex" align="middle" justify="space-around">
-                                                <el-col :span="12" style="text-align: right;">
-                                                    <span>Cannon ATK:</span>
-                                                </el-col>
-                                                <el-col :span="12">
+                                                </div>
+                                            </div>
+                                            <div class="field-pair">
+                                                <span class="field-label">Cannon ATK:</span>
+                                                <div class="field-control">
                                                     <el-input v-model.number="weapon.BulletATK"
                                                         placeholder="Cannon ATK">
                                                     </el-input>
-                                                </el-col>
-                                            </el-row>
-                                        </el-row>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </el-row>
                                     <el-row v-if="UIPanel['weaponrPanel']==true && weapon.type.id!='Empty'"
                                         class="effectline" :gutter="4" type="flex" align="middle">
@@ -6734,64 +6711,55 @@
                                             </el-button>
                                         </el-col>
                                     </el-row>
-                                    <el-row v-show="UIPanel['weaponlPanel']==true" class="statusbox bg-purple"
-                                        :gutter="4" type="flex" align="middle" justify="start"
-                                        v-show="weapon.type.isTwohand?false:true">
-                                        <el-col :span="4" style="text-align: right;">
-                                            <span>OffHand</span>
-                                        </el-col>
-                                        <el-col :span="8">
-                                            <el-select value-key="id" v-model="subweapon.type"
-                                                v-on:change="onSelectedWeaponType" placeholder="Type">
-                                                <el-option v-for="item in subhandtype" :key="item.id"
-                                                    :label="item.label" :value="item">
-                                                </el-option>
-                                            </el-select>
-                                        </el-col>
-                                        <el-col :span="4" style="text-align: right;">
-                                            <span>Grade</span>
-                                        </el-col>
-                                        <el-col :span="8">
-                                            <el-select value-key="id" v-model="equipspartlist[1].grade"
-                                                v-on:change="onSelectedWeaponGrade(1, equipspartlist[1].grade.id)"
-                                                placeholder="No Grade">
-                                                <el-option v-for="item in weapongradelist" :key="item.id"
-                                                    :label="item.label" :value="item">
-                                                </el-option>
-                                            </el-select>
-                                        </el-col>
-                                        <el-col :span="5" style="text-align: right;">
-                                        </el-col>
-                                    </el-row>
-                                    <el-row v-show="UIPanel['weaponlPanel']==true && subweapon.type.id=='Shield'"
-                                        class="effectline" :gutter="4" type="flex" align="middle">
-                                        <el-col :span="6" style="text-align: right;">
-                                            <span>Shield Refine: </span>
-                                        </el-col>
-                                        <el-col :span="6">
-                                            <div class="grid-content">
+                                    <div v-show="UIPanel['weaponlPanel']==true && !weapon.type.isTwohand"
+                                        class="field-row statusbox bg-purple">
+                                        <div class="field-pair">
+                                            <span class="field-label">OffHand</span>
+                                            <div class="field-control">
+                                                <el-select value-key="id" v-model="subweapon.type"
+                                                    v-on:change="onSelectedWeaponType" placeholder="Type">
+                                                    <el-option v-for="item in subhandtype" :key="item.id"
+                                                        :label="item.label" :value="item">
+                                                    </el-option>
+                                                </el-select>
+                                            </div>
+                                        </div>
+                                        <div class="field-pair">
+                                            <span class="field-label">Grade</span>
+                                            <div class="field-control">
+                                                <el-select value-key="id" v-model="equipspartlist[1].grade"
+                                                    v-on:change="onSelectedWeaponGrade(1, equipspartlist[1].grade.id)"
+                                                    placeholder="No Grade">
+                                                    <el-option v-for="item in weapongradelist" :key="item.id"
+                                                        :label="item.label" :value="item">
+                                                    </el-option>
+                                                </el-select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div v-show="UIPanel['weaponlPanel']==true && subweapon.type.id=='Shield'"
+                                        class="field-row">
+                                        <div class="field-pair">
+                                            <span class="field-label">Shield Refine:</span>
+                                            <div class="field-control">
                                                 <el-input v-model.number="subweapon.refinelevel" placeholder="SRL">
                                                 </el-input>
                                             </div>
-                                        </el-col>
-                                        <el-col :span="6" style="text-align: right;">
-                                            <span>Shield Weight: </span>
-                                        </el-col>
-                                        <el-col :span="6">
-                                            <div class="grid-content">
+                                        </div>
+                                        <div class="field-pair">
+                                            <span class="field-label">Shield Weight:</span>
+                                            <div class="field-control">
                                                 <el-input v-model.number="subweapon.ShieldWeight" placeholder="SHW">
                                                 </el-input>
                                             </div>
-                                        </el-col>
-                                    </el-row>
+                                        </div>
+                                    </div>
                                     <div
                                         v-show="UIPanel['weaponlPanel']==true && subweapon.type.id!=='Empty' && subweapon.type.id!=='Shield'">
-                                        <el-row class="" :gutter="4" type="flex" align="middle" justify="space-around">
-                                            <el-col :span="4" style="text-align: right;">
-                                                <span>Weapon Lvl</span>
-                                            </el-col>
-                                            <el-col :span="8">
-                                                <div class="grid-content">
+                                        <div class="field-row">
+                                            <div class="field-pair">
+                                                <span class="field-label">Weapon Lvl</span>
+                                                <div class="field-control">
                                                     <el-select value-key="id" v-model="subweapon.level"
                                                         v-on:change="onSelectedWeaponLevel" placeholder="Weapon Lvl">
                                                         <el-option v-for="item in weaponlevellist" :key="item.id"
@@ -6799,38 +6767,32 @@
                                                         </el-option>
                                                     </el-select>
                                                 </div>
-                                            </el-col>
-                                            <el-col :span="6" style="text-align: right;">
-                                                <span>Refine</span>
-                                            </el-col>
-                                            <el-col :span="3">
-                                                <div>
+                                            </div>
+                                            <div class="field-pair">
+                                                <span class="field-label">Refine</span>
+                                                <div class="field-control">
                                                     <el-input-number v-model="subweapon.refinelevel" :min="0" :max="20" :step="0" class="no-controls"
                                                         v-on:input="onChangeRefineLevel" placeholder="Refine">
                                                     </el-input-number>
                                                 </div>
-                                            </el-col>
-                                        </el-row>
-                                        <el-row class="" :gutter="4" type="flex" align="middle" justify="start">
-                                            <el-col :span="6" style="text-align: right;">
-                                                <span>Weapon ATK: </span>
-                                            </el-col>
-                                            <el-col :span="6">
-                                                <div class="grid-content">
+                                            </div>
+                                        </div>
+                                        <div class="field-row">
+                                            <div class="field-pair">
+                                                <span class="field-label">Weapon ATK:</span>
+                                                <div class="field-control">
                                                     <el-input v-model.number="subweapon.ATK" placeholder="Weapon ATK">
                                                     </el-input>
                                                 </div>
-                                            </el-col>
-                                            <el-col :span="6" style="text-align: right;">
-                                                <span>Weapon MATK: </span>
-                                            </el-col>
-                                            <el-col :span="6">
-                                                <div class="grid-content">
+                                            </div>
+                                            <div class="field-pair">
+                                                <span class="field-label">Weapon MATK:</span>
+                                                <div class="field-control">
                                                     <el-input v-model.number="subweapon.MATK" placeholder="Weapon MATK">
                                                     </el-input>
                                                 </div>
-                                            </el-col>
-                                        </el-row>
+                                            </div>
+                                        </div>
                                     </div>
                                     <el-row
                                         v-show="UIPanel['weaponlPanel']==true && subweapon.type.id!=='Empty' && subweapon.type.id!=='Shield'"
@@ -7701,50 +7663,42 @@
                                                 </el-button>
                                             </el-col>
                                         </el-row>
-                                        <el-row v-if="eqindex==0 || (eqindex > 2 && eqindex < 8)"
-                                            v-show="UIPanel[item.id+'Panel']" class="effectline" :gutter="4" type="flex"
-                                            align="middle">
-                                            <el-col :span="6" style="text-align: right;">
-                                                <span>Refine</span>
-                                            </el-col>
-                                            <el-col :span="3">
-                                                <div>
+                                        <div v-if="eqindex==0 || (eqindex > 2 && eqindex < 8)"
+                                            v-show="UIPanel[item.id+'Panel']" class="field-row">
+                                            <div class="field-pair">
+                                                <span class="field-label">Refine</span>
+                                                <div class="field-control">
                                                     <el-input-number v-model="equipspartlist[eqindex+2].refinelevel" :min="0" :max="20" :step="0" class="no-controls"
                                                         v-on:input="CombineEquipsAttribute" placeholder="Refine">
                                                     </el-input-number>
                                                 </div>
-                                            </el-col>
-                                            <el-col :span="4" style="text-align: right;">
-                                                <span>Grade</span>
-                                            </el-col>
-                                            <el-col :span="8">
-                                                <el-select value-key="id" v-model="equipspartlist[eqindex+2].grade"
-                                                    v-on:change="CombineEquipsAttribute" placeholder="Grade">
-                                                    <el-option v-for="item in weapongradelist" :key="item.id"
-                                                        :label="item.label" :value="item">
-                                                    </el-option>
-                                                </el-select>
-                                            </el-col>
-                                            <el-col :span="5" style="text-align: right;">
-                                            </el-col>
-                                        </el-row>
-                                        <el-row v-if="eqindex==0 || (eqindex > 2 && eqindex < 8)"
-                                            v-show="UIPanel[item.id+'Panel']" class="effectline" :gutter="4" type="flex"
-                                            align="middle">
-                                            <el-col :span="6" style="text-align: right;">
-                                                <span>Armor Level</span>
-                                            </el-col>
-                                            <el-col :span="3">
-                                                <el-select value-key="id" v-model="equipspartlist[eqindex+2].equiplevel"
-                                                    v-on:change="CombineEquipsAttribute" placeholder="Armor Level">
-                                                    <el-option v-for="item in armorlevellist" :key="item.id"
-                                                        :label="item.label" :value="item.id">
-                                                    </el-option>
-                                                </el-select>
-                                            </el-col>
-                                            <el-col :span="8" style="text-align: right;">
-                                            </el-col>
-                                        </el-row>
+                                            </div>
+                                            <div class="field-pair">
+                                                <span class="field-label">Grade</span>
+                                                <div class="field-control">
+                                                    <el-select value-key="id" v-model="equipspartlist[eqindex+2].grade"
+                                                        v-on:change="CombineEquipsAttribute" placeholder="Grade">
+                                                        <el-option v-for="item in weapongradelist" :key="item.id"
+                                                            :label="item.label" :value="item">
+                                                        </el-option>
+                                                    </el-select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div v-if="eqindex==0 || (eqindex > 2 && eqindex < 8)"
+                                            v-show="UIPanel[item.id+'Panel']" class="field-row">
+                                            <div class="field-pair">
+                                                <span class="field-label">Armor Level</span>
+                                                <div class="field-control">
+                                                    <el-select value-key="id" v-model="equipspartlist[eqindex+2].equiplevel"
+                                                        v-on:change="CombineEquipsAttribute" placeholder="Armor Level">
+                                                        <el-option v-for="item in armorlevellist" :key="item.id"
+                                                            :label="item.label" :value="item.id">
+                                                        </el-option>
+                                                    </el-select>
+                                                </div>
+                                            </div>
+                                        </div>
                                         <el-row v-show="UIPanel[item.id+'Panel']" class="effectline"
                                             :gutter="4" type="flex" align="middle">
                                             <el-col class="textcenter" :span="4">
@@ -8210,19 +8164,16 @@
                                                 </el-button>
                                             </el-col>
                                         </el-row>
-                                        <el-row v-show="UIPanel[item.id+'Panel']" class="effectline" :gutter="4"
-                                            type="flex" align="middle">
-                                            <el-col :span="6" style="text-align: right;">
-                                                <span>Refine</span>
-                                            </el-col>
-                                            <el-col :span="3">
-                                                <div>
+                                        <div v-show="UIPanel[item.id+'Panel']" class="field-row">
+                                            <div class="field-pair">
+                                                <span class="field-label">Refine</span>
+                                                <div class="field-control">
                                                     <el-input-number v-model="equipspartlist[eqindex+37].refinelevel" :min="0" :max="10" :step="0" class="no-controls"
                                                         v-on:input="CombineEquipsAttribute" placeholder="Refine">
                                                     </el-input-number>
                                                 </div>
-                                            </el-col>
-                                        </el-row>
+                                            </div>
+                                        </div>
                                         <el-row v-show="UIPanel[item.id+'Panel']">
                                             <div v-for="(enchant, idx) in equipspartlist.slice(eqindex*2+78, eqindex*2+80)">
                                                 <el-row class="effectline" :gutter="4" type="flex" align="middle">
@@ -8812,28 +8763,26 @@
                                                     </el-button>
                                                 </el-col>
                                             </el-row>
-                                            <el-row v-show="UIPanel[item.id+'Panel']" class="effectline" :gutter="4" type="flex" align="middle">
-                                                <el-col :span="6" style="text-align: right;">
-                                                    <span>Refine</span>
-                                                </el-col>
-                                                <el-col :span="6">
-                                                    <div>
+                                            <div v-show="UIPanel[item.id+'Panel']" class="field-row">
+                                                <div class="field-pair">
+                                                    <span class="field-label">Refine</span>
+                                                    <div class="field-control">
                                                         <el-input-number v-model="equipspartlist[eqindex+107].refinelevel" :min="0" :max="15" :step="0" class="no-controls"
                                                             v-on:input="CombineEquipsAttribute" placeholder="Rune Refine">
                                                         </el-input-number>
                                                     </div>
-                                                </el-col>
-                                                <el-col :span="8">
-                                                    <el-select value-key="id" v-model="equipspartlist[eqindex+107].runeset"
-                                                        v-on:change="CombineEquipsAttribute" placeholder="Set Effect">
-                                                        <el-option v-for="item in runesetlist" :key="item.id"
-                                                            :label="item.label" :value="item">
-                                                        </el-option>
-                                                    </el-select>
-                                                </el-col>
-                                                <el-col :span="5" style="text-align: right;">
-                                                </el-col>
-                                            </el-row>
+                                                </div>
+                                                <div class="field-pair">
+                                                    <div class="field-control">
+                                                        <el-select value-key="id" v-model="equipspartlist[eqindex+107].runeset"
+                                                            v-on:change="CombineEquipsAttribute" placeholder="Set Effect">
+                                                            <el-option v-for="item in runesetlist" :key="item.id"
+                                                                :label="item.label" :value="item">
+                                                            </el-option>
+                                                        </el-select>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </el-row>
                                         <el-row v-show="UIPanel[item.id+'Panel']">
                                             <div v-for="(item, index) in equipspartlist[eqindex+107].effectlist"
@@ -11521,6 +11470,7 @@
                     return this.equipspartlist.findIndex((x) => x.id === id);
                 },
                 CombineEquipsAttribute() {
+                    if (!this.isReady) return;
                     /*this.equipspartlist.forEach(element =>{
                         element.effectlist.forEach(ele => {
                             console.log(ele.EffectNumber);
@@ -14020,7 +13970,7 @@
                         this.StoreDB_JobMapedSkill = unique;
                     }
 
-                    if(!this.isSkillAvailable(this.JobMapedSkillId)) {
+                    if(!this.isSkillAvailable(this.JobMapedSkillId) && this.StoreDB_JobMapedSkill.length) {
                         this.JobMapedSkillId = this.StoreDB_JobMapedSkill[0].skill.id;
                         this.onLoadJobMapSkill(false);
                     }
@@ -14202,6 +14152,7 @@
                 },
 
                 onOption() {
+                    if (!this.isReady) return;
                     this.status_add = Object.assign({}, this.status_add_init);
                     this.attribute = Object.assign({}, this.attribute_init);
                     this.status_job = _.cloneDeep(this.status_job_init);
@@ -18764,7 +18715,17 @@
                 */
 
             },
+            created() {
+                // The template reads these on the first render, before mounted() sets them up.
+                this.PreviewETL = _.cloneDeep(this.effecttypelist);
+                this.effectdialogue.EffectType = this.effecttypelist[0];
+                Object.assign(this.weapon, { type: this.weapontypelist[0], level: this.weaponlevellist[0], grade: this.weapongradelist[0] });
+                Object.assign(this.subweapon, { type: this.subhandtype[0], level: this.weaponlevellist[0], grade: this.weapongradelist[0] });
+            },
             mounted() {
+                // Element inputs emit change events while the first render creates them; recalculating
+                // before the *_init snapshots below are taken would bake NaN into them.
+                this.isReady = true;
                 this.LoadDB();
                 this.loadBuildMetadata();
                 this.checkUpdatesInJSON();
@@ -18847,6 +18808,6 @@
 
     </script>
 
-    <body>
+</body>
 
 </html>
