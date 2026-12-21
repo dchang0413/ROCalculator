@@ -78,6 +78,21 @@ body {
     min-width: 240px;
 }
 
+/* checkbox buttons sit on a text baseline inside the inline-block group,
+   which shifts them off-center; flex removes the line box */
+.filter-row .el-checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 8px;
+}
+
+/* bootstrap's `label { margin-bottom: .5rem }` inflates each button's line
+   box by 8px, pushing it 4px above the search input and All button */
+.filter-row .el-checkbox-button {
+    margin-bottom: 0;
+}
+
 .el-col {
     border-radius: 4px;
 }

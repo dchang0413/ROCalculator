@@ -1166,6 +1166,71 @@
             </div>
 
         </el-dialog>
+        <el-dialog :visible.sync="UIPanel['LineEnchantDialog']" custom-class="EffectList-container" width="55%"
+            top="80px" v-on:close="ClosePanel('LineEnchantDialog')" center>
+            <span slot="title">Line Enchant <b>{{LineEnchantSelectLabel}}</b></span>
+            <div class="statusbox titlebox" style="padding: 5px 5px; height: 40px;">
+                <el-row :gutter="6" type="flex" align="middle">
+                    <el-col class="textcenter" :span="14">
+                        <span class="">Select an effect and a value (max 5 lines)</span>
+                    </el-col>
+                    <el-col class="textcenter" :span="2">
+                        <el-button v-on:click="onLineEnchantClear" size="small">
+                            Clear
+                        </el-button>
+                    </el-col>
+                    <el-col class="textcenter" :span="2">
+                        <el-button v-on:click="ClosePanel('LineEnchantDialog')" size="small">
+                            Cancel
+                        </el-button>
+                    </el-col>
+                    <el-col class="textcenter" :span="2">
+                        <el-button v-on:click="onLineEnchantConfirm" type="success" size="small">
+                            Confirm
+                        </el-button>
+                    </el-col>
+                    <el-col class="textcenter" :span="2">
+                        <el-button v-on:click="onLineEnchantAddRow" :disabled="LineEnchantRows.length >= 5"
+                            type="primary" plain size="small">
+                            +
+                        </el-button>
+                    </el-col>
+                </el-row>
+            </div>
+            <div class="statusbox">
+                <el-scrollbar wrap-class="StatusList-container" :native="false" :noresize="false">
+                    <div style="padding: 2px 5px;">
+                        <div v-for="(row, index) in LineEnchantRows" v-bind:key="index">
+                            <el-row :gutter="4" type="flex" align="middle" style="padding: 2px 0px;">
+                                <el-col :span="15">
+                                    <el-select value-key="internal_id" v-model="row.effect"
+                                        placeholder="Please select a Line Enchant"
+                                        v-on:change="onLineEnchantEffectChange(row)" style="width: 100%;">
+                                        <el-option v-for="item in lineEnchantList" :key="item.internal_id"
+                                            :label="item.label" :value="item"
+                                            :disabled="isLineEnchantKindTaken(row, item)">
+                                        </el-option>
+                                    </el-select>
+                                </el-col>
+                                <el-col :span="7">
+                                    <el-input v-if="row.effect && !isLineEnchantSwitch(row.effect)" v-model="row.value"
+                                        v-on:keyup.enter.native="onLineEnchantConfirm" placeholder="Value">
+                                    </el-input>
+                                    <span v-else-if="row.effect && isLineEnchantSwitch(row.effect)" class="textcenter"
+                                        style="display: block; line-height: 28px;">On</span>
+                                </el-col>
+                                <el-col class="textcenter" :span="2">
+                                    <el-button v-on:click="onLineEnchantRemoveRow(index)"
+                                        :disabled="LineEnchantRows.length <= 1" type="danger" plain size="small">
+                                        &minus;
+                                    </el-button>
+                                </el-col>
+                            </el-row>
+                        </div>
+                    </div>
+                </el-scrollbar>
+            </div>
+        </el-dialog>
         <el-dialog :visible.sync="UIPanel['EditEquipDialog']" custom-class="EffectList-container" width="80%" top="50px"
             v-on:close="ClosePanel('EditEquipDialog')" center>
             <span slot="title">Edit Equip <b>{{EquipSelectLabel}}</b></span>
@@ -3557,7 +3622,7 @@
             <span slot="title">Card List <b>{{fetchCardMapping(ItemDesiredPosition)}}</b></span>
             <el-row :gutter="6">
                 <div class="statusbox titlebox" style="padding: 5px 5px;">
-                    <el-row :gutter="4" type="flex" align="middle" style="height:auto;">
+                    <el-row class="filter-row" :gutter="4" type="flex" align="middle" style="height:auto;">
                         <el-row class="statusbox bg-purple-light" :span="4" :gutter="4" type="flex" align="middle">
                             <el-col class="textcenter">
                                 <el-input v-model="StoreDB_CardSearchString" @input="onFilterCardSearch"
@@ -3724,7 +3789,7 @@
             <span slot="title">Costume Stone List <b>{{fetchCostumeStoneMapping(ItemDesiredPosition)}}</b></span>
             <el-row :gutter="6">
                 <div class="statusbox titlebox" style="padding: 5px 5px;">
-                    <el-row :gutter="4" type="flex" align="middle" style="height:auto;">
+                    <el-row class="filter-row" :gutter="4" type="flex" align="middle" style="height:auto;">
                         <el-row class="statusbox bg-purple-light" :span="4" :gutter="4" type="flex" align="middle">
                             <el-col class="textcenter">
                                 <el-input v-model="StoreDB_CostumeStoneSearchString" @input="onFilterCostumeStoneSearch"
@@ -3893,7 +3958,7 @@
             <span slot="title">Rune Tablet List</span>
             <el-row :gutter="6">
                 <div class="statusbox titlebox" style="padding: 5px 5px;">
-                    <el-row :gutter="4" type="flex" align="middle" style="height:auto;">
+                    <el-row class="filter-row" :gutter="4" type="flex" align="middle" style="height:auto;">
                         <el-row class="statusbox bg-purple-light" :span="4" :gutter="4" type="flex" align="middle">
                             <el-col class="textcenter">
                                 <el-input v-model="StoreDB_RuneSearchString" @input="onFilterRuneSearch"
@@ -4045,7 +4110,7 @@
             <span slot="title">Pet List</span>
             <el-row :gutter="6">
                 <div class="statusbox titlebox" style="padding: 5px 5px;">
-                    <el-row :gutter="4" type="flex" align="middle" style="height:auto;">
+                    <el-row class="filter-row" :gutter="4" type="flex" align="middle" style="height:auto;">
                         <el-row class="statusbox bg-purple-light" :span="4" :gutter="4" type="flex" align="middle">
                             <el-col class="textcenter">
                                 <el-input v-model="StoreDB_PetSearchString" @input="onFilterPetSearch"
@@ -4197,7 +4262,7 @@
             <span slot="title">Enchant List</span>
             <el-row :gutter="6">
                 <div class="statusbox titlebox" style="padding: 5px 5px;">
-                    <el-row :gutter="4" type="flex" align="middle" style="height:auto;">
+                    <el-row class="filter-row" :gutter="4" type="flex" align="middle" style="height:auto;">
                         <el-row class="statusbox bg-purple-light" :span="4" :gutter="4" type="flex" align="middle">
                             <el-col class="textcenter">
                                 <el-input v-model="StoreDB_EnchantSearchString" @input="onFilterEnchantSearch"
@@ -6370,7 +6435,7 @@
                                                 <el-tooltip class="item" effect="dark"
                                                     content="Click to edit a Line Enchant" placement="top">
                                                     <el-button class="enchantSwitch" type="danger" plain
-                                                        @click="OpenEditEquipDialogue(90)"><img src='img/line_enchant.png' width="19px" height="19px"></el-button>
+                                                        @click="OpenLineEnchantDialogue(90)"><img src='img/line_enchant.png' width="19px" height="19px"></el-button>
                                                 </el-tooltip>
                                             </div>
                                         </el-col>
@@ -6385,7 +6450,7 @@
                                             </el-button>
                                         </el-col>
                                         <el-col class="textcenter" :span="5">
-                                            <el-button v-on:click="OpenEditEquipDialogue(90)" type="success"
+                                            <el-button v-on:click="OpenLineEnchantDialogue(90)" type="success"
                                                 plain>
                                                 Edit
                                             </el-button>
@@ -7123,7 +7188,7 @@
                                                 <el-tooltip class="item" effect="dark"
                                                     content="Click to edit a Line Enchant" placement="top">
                                                     <el-button class="enchantSwitch" type="danger" plain
-                                                        @click="OpenEditEquipDialogue(91)"><img src='img/line_enchant.png' width="19px" height="19px"></el-button>
+                                                        @click="OpenLineEnchantDialogue(91)"><img src='img/line_enchant.png' width="19px" height="19px"></el-button>
                                                 </el-tooltip>
                                             </div>
                                         </el-col>
@@ -7138,7 +7203,7 @@
                                             </el-button>
                                         </el-col>
                                         <el-col class="textcenter" :span="5">
-                                            <el-button v-on:click="OpenEditEquipDialogue(91)" type="success"
+                                            <el-button v-on:click="OpenLineEnchantDialogue(91)" type="success"
                                                 plain>
                                                 Edit
                                             </el-button>
@@ -7208,7 +7273,7 @@
                                                 <el-tooltip class="item" effect="dark"
                                                     content="Click to edit a Line Enchant" placement="top">
                                                     <el-button class="enchantSwitch" type="danger" plain
-                                                        @click="OpenEditEquipDialogue(92)"><img src='img/line_enchant.png' width="19px" height="19px"></el-button>
+                                                        @click="OpenLineEnchantDialogue(92)"><img src='img/line_enchant.png' width="19px" height="19px"></el-button>
                                                 </el-tooltip>
                                             </div>
                                         </el-col>
@@ -7223,7 +7288,7 @@
                                             </el-button>
                                         </el-col>
                                         <el-col class="textcenter" :span="5">
-                                            <el-button v-on:click="OpenEditEquipDialogue(92)" type="success"
+                                            <el-button v-on:click="OpenLineEnchantDialogue(92)" type="success"
                                                 plain>
                                                 Edit
                                             </el-button>
@@ -7819,7 +7884,7 @@
                                                     <el-tooltip class="item" effect="dark"
                                                         content="Click to edit a Line Enchant" placement="top">
                                                         <el-button class="enchantSwitch" type="danger" plain
-                                                            @click="OpenEditEquipDialogue(eqindex+93)"><img src='img/line_enchant.png' width="19px" height="19px"></el-button>
+                                                            @click="OpenLineEnchantDialogue(eqindex+93)"><img src='img/line_enchant.png' width="19px" height="19px"></el-button>
                                                     </el-tooltip>
                                                 </div>
                                             </el-col>
@@ -7834,7 +7899,7 @@
                                                 </el-button>
                                             </el-col>
                                             <el-col class="textcenter" :span="5">
-                                                <el-button v-on:click="OpenEditEquipDialogue(eqindex+93)" type="success"
+                                                <el-button v-on:click="OpenLineEnchantDialogue(eqindex+93)" type="success"
                                                     plain>
                                                     Edit
                                                 </el-button>
@@ -8231,7 +8296,7 @@
                                                     <el-tooltip class="item" effect="dark"
                                                         content="Click to edit a Line Enchant" placement="top">
                                                         <el-button class="enchantSwitch" type="danger" plain
-                                                            @click="OpenEditEquipDialogue(eqindex+101)"><img src='img/line_enchant.png' width="19px" height="19px"></el-button>
+                                                            @click="OpenLineEnchantDialogue(eqindex+101)"><img src='img/line_enchant.png' width="19px" height="19px"></el-button>
                                                     </el-tooltip>
                                                 </div>
                                             </el-col>
@@ -8246,7 +8311,7 @@
                                                 </el-button>
                                             </el-col>
                                             <el-col class="textcenter" :span="5">
-                                                <el-button v-on:click="OpenEditEquipDialogue(eqindex+101)" type="success"
+                                                <el-button v-on:click="OpenLineEnchantDialogue(eqindex+101)" type="success"
                                                     plain>
                                                     Edit
                                                 </el-button>
@@ -10246,6 +10311,9 @@
                 EquipSelectId: '',
                 ComboSelectId: false,
                 EquipSelectLabel: '',
+                LineEnchantSelectId: '',
+                LineEnchantSelectLabel: '',
+                LineEnchantRows: [],
                 EquipSelectEffect: [],
                 EquipComboEffectList: [],
                 EquipAndComboEffectList: [],
@@ -10564,23 +10632,23 @@
                     { id: 'shadowearring2', label: 'S.Earring Enchant 2', equipname: '', effectlist: [], itemid: 0, combolist: []},
                     { id: 'shadowpendant1', label: 'S.Pendant Enchant 1', equipname: '', effectlist: [], itemid: 0, combolist: []},
                     { id: 'shadowpendant2', label: 'S.Pendant Enchant 2', equipname: '', effectlist: [], itemid: 0, combolist: []},
-                    { id: 'weaponrenchant', label: 'Weapon Right Line Enchant', equipname: '', effectlist: [], itemid: 0, combolist: []},
-                    { id: 'weaponlenchant', label: 'Weapon Left Line Enchant', equipname: '', effectlist: [], itemid: 0, combolist: []},
-                    { id: 'shieldenchant', label: 'Shield Line Enchant', equipname: '', effectlist: [], itemid: 0, combolist: []},
-                    { id: 'helmenchant', label: 'Helm Upper Line Enchant', equipname: '', effectlist: [], itemid: 0, combolist: []},
-                    { id: 'helm1enchant', label: 'Helm Middle Line Enchant', equipname: '', effectlist: [], itemid: 0, combolist: []},
-                    { id: 'helm2enchant', label: 'Helm Lower Line Enchant', equipname: '', effectlist: [], itemid: 0, combolist: []},
-                    { id: 'armorenchant', label: 'Armor Line Enchant', equipname: '', effectlist: [], itemid: 0, combolist: []},
-                    { id: 'garmentenchant', label: 'Garment Line Enchant', equipname: '', effectlist: [], itemid: 0, combolist: []},
-                    { id: 'shoesenchant', label: 'Shoes Line Enchant', equipname: '', effectlist: [], itemid: 0, combolist: []},
-                    { id: 'accrenchant', label: 'Accessory Right Line Enchant', equipname: '', effectlist: [], itemid: 0, combolist: []},
-                    { id: 'acclenchant', label: 'Accessory Left Line Enchant', equipname: '', effectlist: [], itemid: 0, combolist: []},
-                    { id: 'weaponhadowenchant', label: 'Weapon Shadow Line Enchant', equipname: '', effectlist: [], itemid: 0, combolist: []},
-                    { id: 'shieldshadowenchant', label: 'Shield Shadow Line Enchant', equipname: '', effectlist: [], itemid: 0, combolist: []},
-                    { id: 'armorshadowenchant', label: 'Armor Shadow Line Enchant', equipname: '', effectlist: [], itemid: 0, combolist: []},
-                    { id: 'shoesshadowenchant', label: 'Shoes Shadow Line Enchant', equipname: '', effectlist: [], itemid: 0, combolist: []},
-                    { id: 'accrshadowenchant', label: 'Earring Shadow Line Enchant', equipname: '', effectlist: [], itemid: 0, combolist: []},
-                    { id: 'acclshadowenchant', label: 'Pendant Shadow Line Enchant', equipname: '', effectlist: [], itemid: 0, combolist: []},
+                    { id: 'weaponrenchant', label: 'Weapon Right Line Enchant', equipname: 'Line Enchant', effectlist: [], itemid: 0, combolist: []},
+                    { id: 'weaponlenchant', label: 'Weapon Left Line Enchant', equipname: 'Line Enchant', effectlist: [], itemid: 0, combolist: []},
+                    { id: 'shieldenchant', label: 'Shield Line Enchant', equipname: 'Line Enchant', effectlist: [], itemid: 0, combolist: []},
+                    { id: 'helmenchant', label: 'Helm Upper Line Enchant', equipname: 'Line Enchant', effectlist: [], itemid: 0, combolist: []},
+                    { id: 'helm1enchant', label: 'Helm Middle Line Enchant', equipname: 'Line Enchant', effectlist: [], itemid: 0, combolist: []},
+                    { id: 'helm2enchant', label: 'Helm Lower Line Enchant', equipname: 'Line Enchant', effectlist: [], itemid: 0, combolist: []},
+                    { id: 'armorenchant', label: 'Armor Line Enchant', equipname: 'Line Enchant', effectlist: [], itemid: 0, combolist: []},
+                    { id: 'garmentenchant', label: 'Garment Line Enchant', equipname: 'Line Enchant', effectlist: [], itemid: 0, combolist: []},
+                    { id: 'shoesenchant', label: 'Shoes Line Enchant', equipname: 'Line Enchant', effectlist: [], itemid: 0, combolist: []},
+                    { id: 'accrenchant', label: 'Accessory Right Line Enchant', equipname: 'Line Enchant', effectlist: [], itemid: 0, combolist: []},
+                    { id: 'acclenchant', label: 'Accessory Left Line Enchant', equipname: 'Line Enchant', effectlist: [], itemid: 0, combolist: []},
+                    { id: 'weaponhadowenchant', label: 'Weapon Shadow Line Enchant', equipname: 'Line Enchant', effectlist: [], itemid: 0, combolist: []},
+                    { id: 'shieldshadowenchant', label: 'Shield Shadow Line Enchant', equipname: 'Line Enchant', effectlist: [], itemid: 0, combolist: []},
+                    { id: 'armorshadowenchant', label: 'Armor Shadow Line Enchant', equipname: 'Line Enchant', effectlist: [], itemid: 0, combolist: []},
+                    { id: 'shoesshadowenchant', label: 'Shoes Shadow Line Enchant', equipname: 'Line Enchant', effectlist: [], itemid: 0, combolist: []},
+                    { id: 'accrshadowenchant', label: 'Earring Shadow Line Enchant', equipname: 'Line Enchant', effectlist: [], itemid: 0, combolist: []},
+                    { id: 'acclshadowenchant', label: 'Pendant Shadow Line Enchant', equipname: 'Line Enchant', effectlist: [], itemid: 0, combolist: []},
                     { id: 'runetablet', label: 'Rune Tablet System', equipname: '', effectlist: [], itemid: 0, combolist: []},
                 ],
                 effecttypelist: [
@@ -10669,6 +10737,126 @@
                     EffectType: '',
                     EffectNumber: ''
                 },
+
+                lineEnchantList: [
+                    { label: 'Max HP', id: 'HP', replace: '', kind: 0, internal_id: 'HP' },
+                    { label: 'Max SP', id: 'SP', replace: '', kind: 0, internal_id: 'SP' },
+                    { label: 'STR', id: 'STR', replace: '', kind: 0, internal_id: 'STR' },
+                    { label: 'AGI', id: 'AGI', replace: '', kind: 0, internal_id: 'AGI' },
+                    { label: 'VIT', id: 'VIT', replace: '', kind: 0, internal_id: 'VIT' },
+                    { label: 'INT', id: 'INT', replace: '', kind: 0, internal_id: 'INT' },
+                    { label: 'DEX', id: 'DEX', replace: '', kind: 0, internal_id: 'DEX' },
+                    { label: 'LUK', id: 'LUK', replace: '', kind: 0, internal_id: 'LUK' },
+                    { label: 'POW', id: 'POW', replace: '', kind: 0, internal_id: 'POW' },
+                    { label: 'STA', id: 'STA', replace: '', kind: 0, internal_id: 'STA' },
+                    { label: 'WIS', id: 'WIS', replace: '', kind: 0, internal_id: 'WIS' },
+                    { label: 'SPL', id: 'SPL', replace: '', kind: 0, internal_id: 'SPL' },
+                    { label: 'CON', id: 'CON', replace: '', kind: 0, internal_id: 'CON' },
+                    { label: 'CRT', id: 'CRT', replace: '', kind: 0, internal_id: 'CRT' },
+                    { label: 'C.RATE', id: 'CRIDR', replace: '', kind: 0, internal_id: 'CRIDR' },
+                    { label: 'ATK', id: 'Atk', replace: '', kind: 0, internal_id: 'Atk' },
+                    { label: 'MATK', id: 'Matk', replace: '', kind: 0, internal_id: 'Matk' },
+                    { label: 'PATK', id: 'PATK', replace: '', kind: 0, internal_id: 'PATK' },
+                    { label: 'SMATK', id: 'SMATK', replace: '', kind: 0, internal_id: 'SMATK' },
+                    { label: 'ASPD', id: 'ASPD', replace: '', kind: 0, internal_id: 'ASPD' },
+                    { label: 'Atk %', id: 'AtkPercent', replace: '', kind: 0, internal_id: 'AtkPercent' },
+                    { label: 'Matk %', id: 'MatkPercent', replace: '', kind: 0, internal_id: 'MatkPercent' },
+                    { label: 'ASPD %', id: 'AspdPercent', replace: '', kind: 0, internal_id: 'AspdPercent' },
+                    { label: 'Max HP %', id: 'HPPercent', replace: '', kind: 0, internal_id: 'HPPercent' },
+                    { label: 'Max SP %', id: 'SPPercent', replace: '', kind: 0, internal_id: 'SPPercent' },
+                    { label: 'Crit %', id: 'CriDamagePercent', replace: '', kind: 0, internal_id: 'CriDamagePercent' },
+                    { label: 'Long-Ranged Damage %', id: 'RangedDamagePercent', replace: '', kind: 0, internal_id: 'RangedDamagePercent' },
+                    { label: 'Melee Damage %', id: 'MeleeDamagePercent', replace: '', kind: 0, internal_id: 'MeleeDamagePercent' },
+                    { label: 'Variable Casting Time %', id: 'VariableCastPercent', replace: '', kind: 0, internal_id: 'VariableCastPercent' },
+                    { label: 'Cast Delay %', id: 'GCDPercent', replace: '', kind: 0, internal_id: 'GCDPercent' },
+                    { label: 'Recovers 100% of damage lost from size penalty', id: 'WeaponPerfection', replace: '', kind: 0, internal_id: 'WeaponPerfection' },
+                    { label: 'Damage to Neutral Property Enemies %', id: 'ElementalAtkPercent', replace: '(EEI==0?#:0)', kind: 1, internal_id: 'ElementalAtkPercent_0' },
+                    { label: 'Damage to Fire Property Enemies %', id: 'ElementalAtkPercent', replace: '(EEI==1?#:0)', kind: 1, internal_id: 'ElementalAtkPercent_1' },
+                    { label: 'Damage to Water Property Enemies %', id: 'ElementalAtkPercent', replace: '(EEI==2?#:0)', kind: 1, internal_id: 'ElementalAtkPercent_2' },
+                    { label: 'Damage to Wind Property Enemies %', id: 'ElementalAtkPercent', replace: '(EEI==3?#:0)', kind: 1, internal_id: 'ElementalAtkPercent_3' },
+                    { label: 'Damage to Earth Property Enemies %', id: 'ElementalAtkPercent', replace: '(EEI==4?#:0)', kind: 1, internal_id: 'ElementalAtkPercent_4' },
+                    { label: 'Damage to Poison Property Enemies %', id: 'ElementalAtkPercent', replace: '(EEI==5?#:0)', kind: 1, internal_id: 'ElementalAtkPercent_5' },
+                    { label: 'Damage to Holy Property Enemies %', id: 'ElementalAtkPercent', replace: '(EEI==6?#:0)', kind: 1, internal_id: 'ElementalAtkPercent_6' },
+                    { label: 'Damage to Shadow Property Enemies %', id: 'ElementalAtkPercent', replace: '(EEI==7?#:0)', kind: 1, internal_id: 'ElementalAtkPercent_7' },
+                    { label: 'Damage to Ghost Property Enemies %', id: 'ElementalAtkPercent', replace: '(EEI==8?#:0)', kind: 1, internal_id: 'ElementalAtkPercent_8' },
+                    { label: 'Damage to Undead Property Enemies %', id: 'ElementalAtkPercent', replace: '(EEI==9?#:0)', kind: 1, internal_id: 'ElementalAtkPercent_9' },
+                    { label: 'Damage to Angel Race Enemies %', id: 'RaceAtkPercent', replace: '(ERI==0?#:0)', kind: 2, internal_id: 'RaceAtkPercent_0' },
+                    { label: 'Damage to Brute Race Enemies %', id: 'RaceAtkPercent', replace: '(ERI==1?#:0)', kind: 2, internal_id: 'RaceAtkPercent_1' },
+                    { label: 'Damage to Demi-Human Race Enemies %', id: 'RaceAtkPercent', replace: '(ERI==2?#:0)', kind: 2, internal_id: 'RaceAtkPercent_2' },
+                    { label: 'Damage to Demon Race Enemies %', id: 'RaceAtkPercent', replace: '(ERI==3?#:0)', kind: 2, internal_id: 'RaceAtkPercent_3' },
+                    { label: 'Damage to Dragon Race Enemies %', id: 'RaceAtkPercent', replace: '(ERI==4?#:0)', kind: 2, internal_id: 'RaceAtkPercent_4' },
+                    { label: 'Damage to Fish Race Enemies %', id: 'RaceAtkPercent', replace: '(ERI==5?#:0)', kind: 2, internal_id: 'RaceAtkPercent_5' },
+                    { label: 'Damage to Formless Race Enemies %', id: 'RaceAtkPercent', replace: '(ERI==6?#:0)', kind: 2, internal_id: 'RaceAtkPercent_6' },
+                    { label: 'Damage to Insect Race Enemies %', id: 'RaceAtkPercent', replace: '(ERI==7?#:0)', kind: 2, internal_id: 'RaceAtkPercent_7' },
+                    { label: 'Damage to Plant Race Enemies %', id: 'RaceAtkPercent', replace: '(ERI==8?#:0)', kind: 2, internal_id: 'RaceAtkPercent_8' },
+                    { label: 'Damage to Undead Race Enemies %', id: 'RaceAtkPercent', replace: '(ERI==9?#:0)', kind: 2, internal_id: 'RaceAtkPercent_9' },
+                    { label: 'Damage to Normal Enemies %', id: 'LevelAtkPercent', replace: '(isBoss?0:#)', kind: 3, internal_id: 'LevelAtkPercent_0' },
+                    { label: 'Damage to Boss Enemies %', id: 'LevelAtkPercent', replace: '(isBoss?#:0)', kind: 3, internal_id: 'LevelAtkPercent_1' },
+                    { label: 'Damage to Small Enemies %', id: 'SizeAtkPercent', replace: '(ESIZE==0?#:0)', kind: 4, internal_id: 'SizeAtkPercent_0' },
+                    { label: 'Damage to Medium Enemies %', id: 'SizeAtkPercent', replace: '(ESIZE==1?#:0)', kind: 4, internal_id: 'SizeAtkPercent_1' },
+                    { label: 'Damage to Large Enemies %', id: 'SizeAtkPercent', replace: '(ESIZE==2?#:0)', kind: 4, internal_id: 'SizeAtkPercent_2' },
+                    { label: 'Bypass DEF on Angel Race Enemies %', id: 'BypassDEFPercent', replace: '(ERI==0?#:0)', kind: 5, internal_id: 'BypassDEFPercent_0' },
+                    { label: 'Bypass DEF on Brute Race Enemies %', id: 'BypassDEFPercent', replace: '(ERI==1?#:0)', kind: 5, internal_id: 'BypassDEFPercent_1' },
+                    { label: 'Bypass DEF on Demi-Human Race Enemies %', id: 'BypassDEFPercent', replace: '(ERI==2?#:0)', kind: 5, internal_id: 'BypassDEFPercent_2' },
+                    { label: 'Bypass DEF on Demon Race Enemies %', id: 'BypassDEFPercent', replace: '(ERI==3?#:0)', kind: 5, internal_id: 'BypassDEFPercent_3' },
+                    { label: 'Bypass DEF on Dragon Race Enemies %', id: 'BypassDEFPercent', replace: '(ERI==4?#:0)', kind: 5, internal_id: 'BypassDEFPercent_4' },
+                    { label: 'Bypass DEF on Fish Race Enemies %', id: 'BypassDEFPercent', replace: '(ERI==5?#:0)', kind: 5, internal_id: 'BypassDEFPercent_5' },
+                    { label: 'Bypass DEF on Formless Race Enemies %', id: 'BypassDEFPercent', replace: '(ERI==6?#:0)', kind: 5, internal_id: 'BypassDEFPercent_6' },
+                    { label: 'Bypass DEF on Insect Race Enemies %', id: 'BypassDEFPercent', replace: '(ERI==7?#:0)', kind: 5, internal_id: 'BypassDEFPercent_7' },
+                    { label: 'Bypass DEF on Plant Race Enemies %', id: 'BypassDEFPercent', replace: '(ERI==8?#:0)', kind: 5, internal_id: 'BypassDEFPercent_8' },
+                    { label: 'Bypass DEF on Undead Race Enemies %', id: 'BypassDEFPercent', replace: '(ERI==9?#:0)', kind: 5, internal_id: 'BypassDEFPercent_9' },
+                    { label: 'Bypass DEF on Normal Enemies %', id: 'BypassDEFPercent', replace: '(isBoss?0:#)', kind: 5, internal_id: 'BypassDEFPercent_10' },
+                    { label: 'Bypass DEF on Boss Enemies %', id: 'BypassDEFPercent', replace: '(isBoss?#:0)', kind: 5, internal_id: 'BypassDEFPercent_11' },
+                    { label: 'Magic Damage to Neutral Property Enemies %', id: 'ElementalMatkPercent', replace: '(EEI==0?#:0)', kind: 6, internal_id: 'ElementalMatkPercent_0' },
+                    { label: 'Magic Damage to Fire Property Enemies %', id: 'ElementalMatkPercent', replace: '(EEI==1?#:0)', kind: 6, internal_id: 'ElementalMatkPercent_1' },
+                    { label: 'Magic Damage to Water Property Enemies %', id: 'ElementalMatkPercent', replace: '(EEI==2?#:0)', kind: 6, internal_id: 'ElementalMatkPercent_2' },
+                    { label: 'Magic Damage to Wind Property Enemies %', id: 'ElementalMatkPercent', replace: '(EEI==3?#:0)', kind: 6, internal_id: 'ElementalMatkPercent_3' },
+                    { label: 'Magic Damage to Earth Property Enemies %', id: 'ElementalMatkPercent', replace: '(EEI==4?#:0)', kind: 6, internal_id: 'ElementalMatkPercent_4' },
+                    { label: 'Magic Damage to Poison Property Enemies %', id: 'ElementalMatkPercent', replace: '(EEI==5?#:0)', kind: 6, internal_id: 'ElementalMatkPercent_5' },
+                    { label: 'Magic Damage to Holy Property Enemies %', id: 'ElementalMatkPercent', replace: '(EEI==6?#:0)', kind: 6, internal_id: 'ElementalMatkPercent_6' },
+                    { label: 'Magic Damage to Shadow Property Enemies %', id: 'ElementalMatkPercent', replace: '(EEI==7?#:0)', kind: 6, internal_id: 'ElementalMatkPercent_7' },
+                    { label: 'Magic Damage to Ghost Property Enemies %', id: 'ElementalMatkPercent', replace: '(EEI==8?#:0)', kind: 6, internal_id: 'ElementalMatkPercent_8' },
+                    { label: 'Magic Damage to Undead Property Enemies %', id: 'ElementalMatkPercent', replace: '(EEI==9?#:0)', kind: 6, internal_id: 'ElementalMatkPercent_9' },
+                    { label: 'Magic Damage to Angel Race Enemies %', id: 'RaceMatkPercent', replace: '(ERI==0?#:0)', kind: 7, internal_id: 'RaceMatkPercent_0' },
+                    { label: 'Magic Damage to Brute Race Enemies %', id: 'RaceMatkPercent', replace: '(ERI==1?#:0)', kind: 7, internal_id: 'RaceMatkPercent_1' },
+                    { label: 'Magic Damage to Demi-Human Race Enemies %', id: 'RaceMatkPercent', replace: '(ERI==2?#:0)', kind: 7, internal_id: 'RaceMatkPercent_2' },
+                    { label: 'Magic Damage to Demon Race Enemies %', id: 'RaceMatkPercent', replace: '(ERI==3?#:0)', kind: 7, internal_id: 'RaceMatkPercent_3' },
+                    { label: 'Magic Damage to Dragon Race Enemies %', id: 'RaceMatkPercent', replace: '(ERI==4?#:0)', kind: 7, internal_id: 'RaceMatkPercent_4' },
+                    { label: 'Magic Damage to Fish Race Enemies %', id: 'RaceMatkPercent', replace: '(ERI==5?#:0)', kind: 7, internal_id: 'RaceMatkPercent_5' },
+                    { label: 'Magic Damage to Formless Race Enemies %', id: 'RaceMatkPercent', replace: '(ERI==6?#:0)', kind: 7, internal_id: 'RaceMatkPercent_6' },
+                    { label: 'Magic Damage to Insect Race Enemies %', id: 'RaceMatkPercent', replace: '(ERI==7?#:0)', kind: 7, internal_id: 'RaceMatkPercent_7' },
+                    { label: 'Magic Damage to Plant Race Enemies %', id: 'RaceMatkPercent', replace: '(ERI==8?#:0)', kind: 7, internal_id: 'RaceMatkPercent_8' },
+                    { label: 'Magic Damage to Undead Race Enemies %', id: 'RaceMatkPercent', replace: '(ERI==9?#:0)', kind: 7, internal_id: 'RaceMatkPercent_9' },
+                    { label: 'Magic Damage to Normal Enemies %', id: 'LevelMatkPercent', replace: '(isBoss?0:#)', kind: 8, internal_id: 'LevelMatkPercent_0' },
+                    { label: 'Magic Damage to Boss Enemies %', id: 'LevelMatkPercent', replace: '(isBoss?#:0)', kind: 8, internal_id: 'LevelMatkPercent_1' },
+                    { label: 'Magic Damage to Small Enemies %', id: 'SizeMatkPercent', replace: '(ESIZE==0?#:0)', kind: 9, internal_id: 'SizeMatkPercent_0' },
+                    { label: 'Magic Damage to Medium Enemies %', id: 'SizeMatkPercent', replace: '(ESIZE==1?#:0)', kind: 9, internal_id: 'SizeMatkPercent_1' },
+                    { label: 'Magic Damage to Large Enemies %', id: 'SizeMatkPercent', replace: '(ESIZE==2?#:0)', kind: 9, internal_id: 'SizeMatkPercent_2' },
+                    { label: 'Magic Damage with Neutral Property %', id: 'ElementalMagicPercent', replace: '(AEI==0?#:0)', kind: 10, internal_id: 'ElementalMagicPercent_0' },
+                    { label: 'Magic Damage with Fire Property %', id: 'ElementalMagicPercent', replace: '(AEI==1?#:0)', kind: 10, internal_id: 'ElementalMagicPercent_1' },
+                    { label: 'Magic Damage with Water Property %', id: 'ElementalMagicPercent', replace: '(AEI==2?#:0)', kind: 10, internal_id: 'ElementalMagicPercent_2' },
+                    { label: 'Magic Damage with Wind Property %', id: 'ElementalMagicPercent', replace: '(AEI==3?#:0)', kind: 10, internal_id: 'ElementalMagicPercent_3' },
+                    { label: 'Magic Damage with Earth Property %', id: 'ElementalMagicPercent', replace: '(AEI==4?#:0)', kind: 10, internal_id: 'ElementalMagicPercent_4' },
+                    { label: 'Magic Damage with Poison Property %', id: 'ElementalMagicPercent', replace: '(AEI==5?#:0)', kind: 10, internal_id: 'ElementalMagicPercent_5' },
+                    { label: 'Magic Damage with Holy Property %', id: 'ElementalMagicPercent', replace: '(AEI==6?#:0)', kind: 10, internal_id: 'ElementalMagicPercent_6' },
+                    { label: 'Magic Damage with Shadow Property %', id: 'ElementalMagicPercent', replace: '(AEI==7?#:0)', kind: 10, internal_id: 'ElementalMagicPercent_7' },
+                    { label: 'Magic Damage with Ghost Property %', id: 'ElementalMagicPercent', replace: '(AEI==8?#:0)', kind: 10, internal_id: 'ElementalMagicPercent_8' },
+                    { label: 'Magic Damage with Undead Property %', id: 'ElementalMagicPercent', replace: '(AEI==9?#:0)', kind: 10, internal_id: 'ElementalMagicPercent_9' },
+                    { label: 'Magic Damage with All Property %', id: 'ElementalMagicPercent', replace: '', kind: 10, internal_id: 'ElementalMagicPercent_10' },
+                    { label: 'Bypass MDEF on Angel Race Enemies %', id: 'BypassMDEFPercent', replace: '(ERI==0?#:0)', kind: 11, internal_id: 'BypassMDEFPercent_0' },
+                    { label: 'Bypass MDEF on Brute Race Enemies %', id: 'BypassMDEFPercent', replace: '(ERI==1?#:0)', kind: 11, internal_id: 'BypassMDEFPercent_1' },
+                    { label: 'Bypass MDEF on Demi-Human Race Enemies %', id: 'BypassMDEFPercent', replace: '(ERI==2?#:0)', kind: 11, internal_id: 'BypassMDEFPercent_2' },
+                    { label: 'Bypass MDEF on Demon Race Enemies %', id: 'BypassMDEFPercent', replace: '(ERI==3?#:0)', kind: 11, internal_id: 'BypassMDEFPercent_3' },
+                    { label: 'Bypass MDEF on Dragon Race Enemies %', id: 'BypassMDEFPercent', replace: '(ERI==4?#:0)', kind: 11, internal_id: 'BypassMDEFPercent_4' },
+                    { label: 'Bypass MDEF on Fish Race Enemies %', id: 'BypassMDEFPercent', replace: '(ERI==5?#:0)', kind: 11, internal_id: 'BypassMDEFPercent_5' },
+                    { label: 'Bypass MDEF on Formless Race Enemies %', id: 'BypassMDEFPercent', replace: '(ERI==6?#:0)', kind: 11, internal_id: 'BypassMDEFPercent_6' },
+                    { label: 'Bypass MDEF on Insect Race Enemies %', id: 'BypassMDEFPercent', replace: '(ERI==7?#:0)', kind: 11, internal_id: 'BypassMDEFPercent_7' },
+                    { label: 'Bypass MDEF on Plant Race Enemies %', id: 'BypassMDEFPercent', replace: '(ERI==8?#:0)', kind: 11, internal_id: 'BypassMDEFPercent_8' },
+                    { label: 'Bypass MDEF on Undead Race Enemies %', id: 'BypassMDEFPercent', replace: '(ERI==9?#:0)', kind: 11, internal_id: 'BypassMDEFPercent_9' },
+                    { label: 'Bypass MDEF on Normal Enemies %', id: 'BypassMDEFPercent', replace: '(isBoss?0:#)', kind: 11, internal_id: 'BypassMDEFPercent_10' },
+                    { label: 'Bypass MDEF on Boss Enemies %', id: 'BypassMDEFPercent', replace: '(isBoss?#:0)', kind: 11, internal_id: 'BypassMDEFPercent_11' },
+                ],
+
                 consumableeffecttypelist_init: [],
                 consumableeffecttypelist: [
                     { label: 'STR', id: 'STR', totalvalue: 0, opersymbol: '\+', suffixsymbol: '' },
@@ -11280,6 +11468,7 @@
                     EquipDBDialog: false,
                     EquipEffectDialog: false,
                     EditEquipDialog: false,
+                    LineEnchantDialog: false,
                     BuildPresetDialog: false,
                     AllSetDBDialog: false,
                     AllSetDBSaveDialog: false,
@@ -11746,6 +11935,146 @@
                     this.ComboSelectId = false;
                     this.PreviewComboIDEvery = [];
                     this.PreviewComboIDAny = [];
+                },
+                OpenLineEnchantDialogue(eqindex) {
+                    this.UIPanel['LineEnchantDialog'] = true;
+                    this.LineEnchantSelectId = eqindex;
+                    this.LineEnchantSelectLabel = this.equipspartlist[eqindex].label;
+
+                    this.LineEnchantRows = [];
+                    const _effectlist = this.equipspartlist[eqindex].effectlist;
+                    if (_effectlist.length === 0) {
+                        this.LineEnchantRows.push(this.NewLineEnchantRow(null, '0'));
+                        return;
+                    }
+                    for (const item of _effectlist) {
+                        const _effectid = item.EffectType.id;
+                        const _candidates = this.lineEnchantList.filter(x => x.id === _effectid);
+                        let _sel = null;
+                        let _value = String(item.EffectNumber);
+                        for (const c of _candidates) {
+                            if (c.id === 'WeaponPerfection') {
+                                _sel = c;
+                                break;
+                            }
+                            if (c.replace === '') {
+                                _sel = c;
+                                break;
+                            }
+                            // build a regex from the replace template, '#' becomes the captured value
+                            const _re = new RegExp('^' + c.replace.split('#')
+                                .map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+                                .join('(-?\\d+(?:\\.\\d+)?)') + '$');
+                            const _mm = String(item.EffectNumber).match(_re);
+                            if (_mm) {
+                                _sel = c;
+                                _value = _mm[1];
+                                break;
+                            }
+                        }
+                        if (!_sel) _sel = (_candidates.length > 0) ? _candidates[0] : this.lineEnchantList[0];
+                        if (this.isLineEnchantSwitch(_sel)) _value = '9999';
+                        this.LineEnchantRows.push(this.NewLineEnchantRow(_sel, _value));
+                    }
+                },
+                isLineEnchantSwitch(effect) {
+                    // effects identified by id are always-on (no value input; EffectNumber = 9999)
+                    return effect.id === 'WeaponPerfection';
+                },
+                NewLineEnchantRow(effect, value) {
+                    return { effect: effect, value: value };
+                },
+                onLineEnchantEffectChange(row) {
+                    // switch-type effects hide the value input (EffectNumber 9999);
+                    // normal effects fall back to the default value 0 when switching away from one
+                    if (this.isLineEnchantSwitch(row.effect)) {
+                        row.value = '9999';
+                    } else if (row.value === '9999') {
+                        row.value = '0';
+                    }
+                },
+                onLineEnchantAddRow() {
+                    if (this.LineEnchantRows.length >= 5) return;
+                    this.LineEnchantRows.push(this.NewLineEnchantRow(null, '0'));
+                },
+                onLineEnchantRemoveRow(index) {
+                    this.LineEnchantRows.splice(index, 1);
+                },
+                onLineEnchantClear() {
+                    this.LineEnchantRows = [this.NewLineEnchantRow(null, '0')];
+                },
+                isLineEnchantKindTaken(row, item) {
+                    // kind 0 entries can repeat freely; kind != 0 is unique across rows.
+                    // A duplicated id is blocked in other rows regardless of kind.
+                    return this.LineEnchantRows.some(r => r !== row && r.effect && (
+                        r.effect.id === item.id ||
+                        (item.kind !== 0 && r.effect.kind === item.kind)
+                    ));
+                },
+                onLineEnchantConfirm() {
+                    const error_list = [];
+                    const _neweffectlist = [];
+                    let _needsselect = false;
+
+                    const _oldenablemap = [];
+                    for (const item of this.equipspartlist[this.LineEnchantSelectId].effectlist) {
+                        _oldenablemap.push({ EffectID: item.EffectType.id, Enable: item.Enable });
+                    }
+
+                    for (const row of this.LineEnchantRows) {
+                        const _sel = row.effect;
+                        let _effectNumber;
+                        if (!_sel) {
+                            // row added but no effect chosen yet
+                            _needsselect = true;
+                            continue;
+                        }
+                        if (this.isLineEnchantSwitch(_sel)) {
+                            // always-on effect: no value input, EffectNumber is 9999
+                            _effectNumber = 9999;
+                        } else {
+                            if (row.value === '' || row.value === null) {
+                                error_list.push(_sel.label);
+                                continue;
+                            }
+                            const _v = Number(row.value);
+                            if (isNaN(_v) || _v <= 0 || !Number.isInteger(_v)) {
+                                error_list.push(_sel.label);
+                                continue;
+                            }
+                            _effectNumber = _sel.replace === '' ? _v : _sel.replace.replace('#', _v);
+                            if (typeof _effectNumber === 'string') {
+                                try {
+                                    eval(this.SkillFormulaReplace(_effectNumber));
+                                } catch (error) {
+                                    error_list.push(_sel.label);
+                                    continue;
+                                }
+                            }
+                        }
+                        const _oldidx = _oldenablemap.findIndex(x => x.EffectID == _sel.id);
+                        const _enable = _oldidx > -1 ? _oldenablemap[_oldidx].Enable : true;
+                        _neweffectlist.push({
+                            EffectNumber: _effectNumber,
+                            EffectType: { id: _sel.id },
+                            Enable: _enable,
+                        });
+                    }
+
+                    if (_needsselect) {
+                        alert('Please select a Line Enchant for every row.');
+                        return;
+                    }
+
+                    if (error_list.length > 0) {
+                        alert('The following fields have errors: ' + error_list.join(', '));
+                        return;
+                    }
+
+                    this.equipspartlist[this.LineEnchantSelectId].effectlist = _neweffectlist;
+
+                    this.ClosePanel('LineEnchantDialog');
+                    this.CombineEquipsAttribute();
                 },
                 GetETLIndex(id) {
                     return this.PreviewETL.findIndex(i => i.id === id)
@@ -17801,6 +18130,7 @@
                     );
 
                     this.UpdateLogList.push(
+                        { id: '2026-12-21', content: 'Update: Rework of the line enchant system to match in-game system' },
                         { id: '2026-12-01', content: 'Added: OCP 90 gear. Updated: OCP Enchantment for newer items' },
                         { id: '2026-11-25', content: 'Fixes: some old items had wrong IDs. Added: Flame Bomb Shadows' },
                         { id: '2026-11-18', content: 'Added: Time Dimension Rune Crown for all classes' },
