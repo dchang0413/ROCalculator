@@ -735,10 +735,10 @@
 		},
 		{
 			"id": "armor",
-			"itemid": 450357,
-			"equiplevel": 2,
+			"itemid": 450526,
 			"label": "Armor",
-			"equipname": "Violent Dragon Shadow Armor-LT",
+			"equiplevel": 2,
+			"equipname": "Tiara Follower Dress",
 			"refinelevel": 15,
 			"grade": {
 				"id": 4,
@@ -750,86 +750,65 @@
 			},
 			"effectlist": [
 				{
-					"EffectNumber": 12,
-					"EffectType": {
-						"id": "AllStatus"
-					},
-					"Enable": true
-				},
-				{
-					"EffectNumber": "2*DOWN(ARMORR/3)",
-					"EffectType": {
-						"id": "SPL"
-					},
-					"Enable": true
-				},
-				{
-					"EffectNumber": "2*DOWN(ARMORR/3)",
-					"EffectType": {
-						"id": "CON"
-					},
-					"Enable": true
-				},
-				{
-					"EffectNumber": "12*DOWN(BLV/10)",
+					"EffectNumber": "(150+(20*DOWN(ARMORR/2))+(ARMORG(1)?100:0))",
 					"EffectType": {
 						"id": "Matk"
 					},
 					"Enable": true
 				},
 				{
-					"EffectNumber": "(4*DOWN(ARMORR/2))+(ARMORG(1)?12:0)",
+					"EffectNumber": "(['WL','SO','AB','SU','GX','SC'].includes(CCL)?30000:0)",
 					"EffectType": {
-						"id": "MatkPercent"
+						"id": "HP"
 					},
 					"Enable": true
 				},
 				{
-					"EffectNumber": "ARMORR>10&&(ESIZE==1||ESIZE==2)?30:0",
+					"EffectNumber": "(10+(['WL','SO','AB','SU','GX','SC'].includes(CCL)?10:0)+(DOWN(ARMORR/2)))",
+					"EffectType": {
+						"id": "SPL"
+					},
+					"Enable": true
+				},
+				{
+					"EffectNumber": "(7*ARMORR)",
+					"EffectType": {
+						"id": "LevelMatkPercent"
+					},
+					"Enable": true
+				},
+				{
+					"EffectNumber": "((ARMORR>10?10:0)+(ARMORR>11?20:0)+(ARMORR>12?30:0))",
 					"EffectType": {
 						"id": "SizeMatkPercent"
 					},
 					"Enable": true
 				},
 				{
-					"EffectNumber": "(ARMORR>8?25:0)+(ARMORG(2)?12:0)",
-					"EffectType": {
-						"id": "ElementalMatkPercent"
-					},
-					"Enable": true
-				},
-				{
-					"EffectNumber": "ARMORG(3)?0.3:0",
-					"EffectType": {
-						"id": "FixedCast"
-					},
-					"Enable": true
-				},
-				{
-					"EffectNumber": "ARMORG(4)?15:0",
-					"EffectType": {
-						"id": "RaceMatkPercent"
-					},
-					"Enable": true
-				},
-				{
-					"EffectNumber": "ARMORR>12?15:0",
+					"EffectNumber": "((ARMORR>10?5:0)+(ARMORR>11?15:0))",
 					"EffectType": {
 						"id": "GCDPercent"
 					},
 					"Enable": true
 				},
 				{
-					"EffectNumber": 15,
+					"EffectNumber": "((ARMORR>12?15:0)+(ARMORR>13?20:0))",
 					"EffectType": {
-						"id": "HPPercent"
+						"id": "AllStatus"
 					},
 					"Enable": true
 				},
 				{
-					"EffectNumber": 15,
+					"EffectNumber": "(ARMORG(2)?15:0)",
 					"EffectType": {
-						"id": "SPPercent"
+						"id": "ElementalMagicPercent"
+					},
+					"Enable": true
+				},
+				{
+					"EffectNumber": "(ARMORG(3)?0.5:0)",
+					"EffectType": {
+						"id": "FixedCast"
 					},
 					"Enable": true
 				}
@@ -837,27 +816,27 @@
 			"combolist": [
 				{
 					"itemid_every": [
-						4456
+						300193
 					],
 					"itemid_any": [],
-					"equipname": "Nidhoggur Shadow Card",
+					"equipname": "Tiara Card",
 					"effectlist": [
 						{
-							"EffectNumber": 15,
+							"EffectNumber": 40,
 							"EffectType": {
 								"id": "SMATK"
 							},
 							"Enable": true
 						},
 						{
-							"EffectNumber": 30,
+							"EffectNumber": 40,
 							"EffectType": {
-								"id": "LevelMatkPercent"
+								"id": "SizeMatkPercent"
 							},
 							"Enable": true
 						},
 						{
-							"EffectNumber": 50,
+							"EffectNumber": "(ARMORG(4)?100:0)",
 							"EffectType": {
 								"id": "BypassMDEFPercent"
 							},
@@ -867,22 +846,45 @@
 				},
 				{
 					"itemid_every": [
-						2554
+						27184
 					],
 					"itemid_any": [],
-					"equipname": "Nidhoggur's Shadow Garb",
+					"equipname": "Lord Sakray Card",
 					"effectlist": [
 						{
-							"EffectNumber": 12,
+							"EffectNumber": 5,
 							"EffectType": {
-								"id": "RaceMatkPercent"
+								"id": "SPL"
 							},
 							"Enable": true
 						},
 						{
-							"EffectNumber": "((2*DOWN(ARMORR/2))+(7*DOWN((ARMORR+GARMR)/6)))",
+							"EffectNumber": 20,
+							"EffectType": {
+								"id": "ElementalMagicPercent"
+							},
+							"Enable": true
+						}
+					]
+				},
+				{
+					"itemid_every": [
+						27103
+					],
+					"itemid_any": [],
+					"equipname": "Restless Dead Card",
+					"effectlist": [
+						{
+							"EffectNumber": "(ARMORR>11?20:0)",
 							"EffectType": {
 								"id": "ElementalMatkPercent"
+							},
+							"Enable": true
+						},
+						{
+							"EffectNumber": "(SKIDS(\"CRIMSON_ARROW\")&&ARMORR>11?30:0)",
+							"EffectType": {
+								"id": "SkillDamagePercent"
 							},
 							"Enable": true
 						}
@@ -892,84 +894,120 @@
 			"enchantSlot": 0,
 			"availableEnchants": [
 				[
-					4701,
-					4702,
-					4703,
-					4704,
-					4711,
-					4712,
-					4713,
-					4714,
-					4721,
-					4722,
-					4723,
-					4724,
-					4731,
-					4732,
-					4733,
-					4734,
-					4741,
-					4742,
-					4743,
-					4744,
-					4751,
-					4752,
-					4753,
-					4754,
-					4994,
-					4997,
-					29000,
-					29003,
-					29006,
-					29009
+					312334,
+					312354,
+					312374,
+					312394
 				],
 				[
-					310727,
-					310728,
-					310729,
-					310730,
-					310731,
-					310732,
-					310733,
-					310734,
-					310735,
-					310736,
-					310737,
-					310738,
-					310739,
-					310740,
-					310741,
-					310742,
-					310743,
-					310744
+					312719,
+					312720,
+					312721,
+					312722,
+					312723,
+					312724,
+					312725,
+					312726,
+					312727,
+					312728,
+					312729,
+					312730,
+					312731,
+					312732,
+					312733,
+					312734,
+					312735,
+					312736,
+					312737,
+					312738,
+					312739,
+					312740,
+					312741,
+					312742,
+					312743,
+					312744,
+					312745,
+					312746,
+					312747,
+					312748,
+					312749,
+					312750,
+					312751,
+					312752,
+					312753,
+					312754,
+					312755,
+					312756,
+					312757,
+					312758,
+					312759,
+					312760,
+					312761,
+					312762,
+					312763,
+					312764,
+					312765,
+					312766,
+					312767,
+					312768,
+					312769,
+					312770,
+					312771,
+					312772,
+					312773,
+					312774,
+					312775,
+					312776,
+					312777,
+					312778,
+					312779,
+					312780,
+					312781,
+					312782,
+					312783,
+					312784,
+					312785,
+					312786,
+					312787,
+					312788,
+					312789,
+					312790,
+					312791,
+					312792,
+					312793,
+					312794,
+					312795,
+					312796,
+					312797,
+					312798
 				],
 				[
-					310674,
-					310675,
-					310676,
-					310677,
-					310678,
-					310679,
-					310680,
-					310681,
-					310682,
-					310683,
-					310684,
-					310685,
-					310686,
-					310687,
-					310688,
-					310689,
-					310690,
-					310691
+					310920,
+					310921,
+					310922,
+					310923,
+					310924,
+					310925,
+					310926,
+					310927,
+					310928,
+					310929,
+					310930,
+					310932,
+					310933,
+					310934,
+					310935,
+					310936,
+					310937,
+					310938
 				]
 			]
 		},
 		{
 			"id": "robe",
 			"itemid": 480823,
-			"label": "Garment",
 			"equiplevel": 2,
+			"label": "Garment",
 			"equipname": "Abysmal Follower Cape",
 			"refinelevel": 15,
 			"grade": {
@@ -2341,10 +2379,10 @@
 		},
 		{
 			"id": "helm1card",
-			"itemid": 314682,
-			"equiplevel": 1,
+			"itemid": 300193,
 			"label": "Headgear Card",
-			"equipname": "[S2] Vellgunde Resonance (Magic) Lv2",
+			"equiplevel": 1,
+			"equipname": "Tiara Card",
 			"refinelevel": 0,
 			"grade": {
 				"id": 0,
@@ -2356,23 +2394,30 @@
 			},
 			"effectlist": [
 				{
-					"EffectNumber": 10,
+					"EffectNumber": 1,
 					"EffectType": {
-						"id": "SPL"
+						"id": "PATK"
 					},
 					"Enable": true
 				},
 				{
-					"EffectNumber": 20,
+					"EffectNumber": 1,
 					"EffectType": {
-						"id": "RaceMatkPercent"
+						"id": "SMATK"
+					},
+					"Enable": true
+				},
+				{
+					"EffectNumber": 5,
+					"EffectType": {
+						"id": "GCDPercent"
 					},
 					"Enable": true
 				}
 			],
 			"combolist": [],
 			"enchantSlot": 0,
-			"availableEnchants": 0
+			"availableEnchants": []
 		},
 		{
 			"id": "helm2card",
@@ -3965,68 +4010,40 @@
 		},
 		{
 			"id": "armor1",
-			"itemid": 4711,
-			"equiplevel": 1,
 			"label": "Armor Enchant",
-			"equipname": "INT + 2",
-			"refinelevel": 0,
-			"grade": {
-				"id": 0,
-				"label": "No Grade"
-			},
-			"runeset": {
-				"id": 0,
-				"label": "No Set Effect"
-			},
-			"effectlist": [
-				{
-					"EffectNumber": 2,
-					"EffectType": {
-						"id": "INT"
-					},
-					"Enable": true
-				}
-			],
+			"equiplevel": 1,
+			"equipname": "",
+			"effectlist": [],
+			"itemid": 0,
 			"combolist": [],
-			"enchantSlot": 0,
-			"availableEnchants": [],
 			"baseIndex": "5"
 		},
 		{
 			"id": "armor2",
-			"itemid": 310737,
-			"equiplevel": 1,
 			"label": "Armor Enchant",
-			"equipname": "Nebula of Spell Lv2",
-			"refinelevel": 0,
-			"grade": {
-				"id": 0,
-				"label": "No Grade"
-			},
-			"runeset": {
-				"id": 0,
-				"label": "No Set Effect"
-			},
-			"effectlist": [
-				{
-					"EffectNumber": "15+(ARMORR>8?15:0)+(ARMORR>10?30:0)",
-					"EffectType": {
-						"id": "Matk"
-					},
-					"Enable": true
-				}
-			],
+			"equiplevel": 1,
+			"equipname": "",
+			"effectlist": [],
+			"itemid": 0,
 			"combolist": [],
-			"enchantSlot": 0,
-			"availableEnchants": [],
 			"baseIndex": "5"
 		},
 		{
 			"id": "armor3",
-			"itemid": 310688,
-			"equiplevel": 1,
 			"label": "Armor Enchant",
-			"equipname": "Star Cluster of Spell Lv3",
+			"equiplevel": 1,
+			"equipname": "",
+			"effectlist": [],
+			"itemid": 0,
+			"combolist": [],
+			"baseIndex": "5"
+		},
+		{
+			"id": "garment1",
+			"itemid": 0,
+			"equiplevel": 1,
+			"label": "Garment Enchant",
+			"equipname": "",
 			"refinelevel": 0,
 			"grade": {
 				"id": 0,
@@ -4036,62 +4053,52 @@
 				"id": 0,
 				"label": "No Set Effect"
 			},
-			"effectlist": [
-				{
-					"EffectNumber": "15*DOWN(BSP/15)",
-					"EffectType": {
-						"id": "Matk"
-					},
-					"Enable": true
-				},
-				{
-					"EffectNumber": "(3*DOWN(BSP/15))+(ARMORG(1)?(DOWN(BSP/15)):0)+(ARMORG(2)?(DOWN(BSP/15)):0)+(ARMORG(3)?(2*DOWN(BSP/15)):0)+(ARMORG(4)?(3*DOWN(BSP/15)):0)",
-					"EffectType": {
-						"id": "ElementalMagicPercent"
-					},
-					"Enable": true
-				},
-				{
-					"EffectNumber": "(ARMORG(1)?(DOWN(BSP/15)):0)+(ARMORG(2)?(DOWN(BSP/15)):0)+(ARMORG(3)?(2*DOWN(BSP/15)):0)+(ARMORG(4)?(2*DOWN(BSP/15)):0)",
-					"EffectType": {
-						"id": "SMATK"
-					},
-					"Enable": true
-				}
-			],
+			"effectlist": [],
 			"combolist": [],
 			"enchantSlot": 0,
-			"availableEnchants": [],
-			"baseIndex": "5"
-		},
-		{
-			"id": "garment1",
-			"label": "Garment Enchant",
-			"equiplevel": 1,
-			"equipname": "",
-			"effectlist": [],
-			"itemid": 0,
-			"combolist": [],
+			"availableEnchants": 0,
 			"baseIndex": "6"
 		},
 		{
 			"id": "garment2",
-			"label": "Garment Enchant",
-			"equiplevel": 1,
-			"equipname": "",
-			"effectlist": [],
 			"itemid": 0,
+			"equiplevel": 1,
+			"label": "Garment Enchant",
+			"equipname": "",
+			"refinelevel": 0,
+			"grade": {
+				"id": 0,
+				"label": "No Grade"
+			},
+			"runeset": {
+				"id": 0,
+				"label": "No Set Effect"
+			},
+			"effectlist": [],
 			"combolist": [],
+			"enchantSlot": 0,
+			"availableEnchants": 0,
 			"baseIndex": "6"
 		},
 		{
 			"id": "garment3",
-			"label": "Garment Enchant",
-			"equiplevel": 1,
-			"equipname": "",
-			"effectlist": [],
 			"itemid": 0,
+			"equiplevel": 1,
+			"label": "Garment Enchant",
+			"equipname": "",
+			"refinelevel": 0,
+			"grade": {
+				"id": 0,
+				"label": "No Grade"
+			},
+			"runeset": {
+				"id": 0,
+				"label": "No Set Effect"
+			},
+			"effectlist": [],
 			"combolist": [],
+			"enchantSlot": 0,
+			"availableEnchants": 0,
 			"baseIndex": "6"
 		},
 		{
@@ -4850,9 +4857,41 @@
 		},
 		{
 			"id": "armorenchant",
+			"label": "Armor Line Enchant",
+			"equiplevel": 1,
+			"equipname": "LINE ENCHANT",
+			"effectlist": [
+				{
+					"EffectNumber": 13,
+					"EffectType": {
+						"id": "DEX"
+					},
+					"Enable": true
+				},
+				{
+					"EffectNumber": 25,
+					"EffectType": {
+						"id": "MatkPercent"
+					},
+					"Enable": true
+				},
+				{
+					"EffectNumber": 20,
+					"EffectType": {
+						"id": "HPPercent"
+					},
+					"Enable": true
+				}
+			],
+			"itemid": 0,
+			"combolist": [],
+			"baseIndex": "5"
+		},
+		{
+			"id": "garmentenchant",
 			"itemid": 0,
 			"equiplevel": 1,
-			"label": "Armor Line Enchant",
+			"label": "Garment Line Enchant",
 			"equipname": "LINE ENCHANT",
 			"refinelevel": 0,
 			"grade": {
@@ -4863,39 +4902,6 @@
 				"id": 0,
 				"label": "No Set Effect"
 			},
-			"effectlist": [
-				{
-					"EffectNumber": 100,
-					"EffectType": {
-						"id": "Matk"
-					},
-					"Enable": true
-				},
-				{
-					"EffectNumber": 15,
-					"EffectType": {
-						"id": "MatkPercent"
-					},
-					"Enable": true
-				},
-				{
-					"EffectNumber": "(ESIZE==1?11:0)",
-					"EffectType": {
-						"id": "SizeMatkPercent"
-					},
-					"Enable": true
-				}
-			],
-			"combolist": [],
-			"enchantSlot": 0,
-			"availableEnchants": 0,
-			"baseIndex": "5"
-		},
-		{
-			"id": "garmentenchant",
-			"label": "Garment Line Enchant",
-			"equiplevel": 1,
-			"equipname": "LINE ENCHANT",
 			"effectlist": [
 				{
 					"EffectNumber": 15,
@@ -4912,8 +4918,9 @@
 					"Enable": true
 				}
 			],
-			"itemid": 0,
 			"combolist": [],
+			"enchantSlot": 0,
+			"availableEnchants": 0,
 			"baseIndex": "6"
 		},
 		{
@@ -5301,8 +5308,8 @@
 		"ASPD": 193,
 		"HP": 0,
 		"SP": 0,
-		"MHP": 505886,
-		"MSP": 37220
+		"MHP": 648335,
+		"MSP": 34759
 	},
 	"JobStatus": {
 		"STR": 4,
@@ -5363,7 +5370,7 @@
 	},
 	"Option": {
 		"MagnumPoison2Value": 0,
-		"SkillPercent": 28035.8,
+		"SkillPercent": 28163.2,
 		"SkillFormulaError": "",
 		"EquipSkillAddDamage": 335,
 		"BaseCriticalValue": 40,
@@ -5421,34 +5428,34 @@
 		"SO_EL_CONTROL(Lv1)",
 		"EM_SUMMON_ELEMENTAL_ARDOR"
 	],
-	"Damage": "11,623,379,814,160 ~ 12,183,490,937,330",
-	"DamageDPS": "84,990,528,582,819",
+	"Damage": "11,035,072,288,270 ~ 11,571,911,796,750",
+	"DamageDPS": "80,706,933,183,521",
 	"NormalAttackDPS": 0,
-	"SkillDamageAvg": "11,903,435,375,745",
+	"SkillDamageAvg": "11,303,492,042,510",
 	"attribute": {
-		"StatusATK": 1301,
+		"StatusATK": 1339,
 		"WeaponATK": 1351,
-		"StatusMATK": 4604,
-		"WeaponMATK": 5299,
+		"StatusMATK": 4684,
+		"WeaponMATK": 5127,
 		"ATK": 885,
-		"MATK": 4833,
+		"MATK": 4661,
 		"ATKP": 6,
-		"MATKP": 391,
+		"MATKP": 361,
 		"DEF": 0,
 		"MDEF": 0,
-		"HP": 137,
-		"HPP": 230,
-		"SP": 219,
-		"SPP": 55,
-		"PATK": 263,
-		"SMATK": 695,
+		"HP": 30160,
+		"HPP": 235,
+		"SP": 217,
+		"SPP": 40,
+		"PATK": 262,
+		"SMATK": 701,
 		"CRIDR": 40,
 		"RES": 0,
 		"MRES": 0,
 		"ASPD": 15,
 		"ASPDP": 15,
 		"SKILLASPDP": 20,
-		"CRI": 69.3,
+		"CRI": 76.19,
 		"HIT": 0,
 		"CRIDP": 5,
 		"RNGDP": 20,
@@ -5461,33 +5468,33 @@
 		"SK2VCTP": 0,
 		"EQVCTP": -41,
 		"VCTS": 0,
-		"FCT": -5.199999999999999,
+		"FCT": -5.3999999999999995,
 		"FCTP": 0,
 		"CD": -2.5,
-		"GCD": -210,
+		"GCD": -220,
 		"BYPASSDEF": 100,
 		"BYPASSMDEF": 100,
 		"BYPASSRES": 0,
 		"BYPASSMRES": 0,
 		"WeaponPerfection": 0,
 		"WeaponOccult": 0,
-		"ElementalMagicPercent": 435,
-		"SizeMatkPercent": 538,
+		"ElementalMagicPercent": 390,
+		"SizeMatkPercent": 608,
 		"ElementalAtkPercent": 50,
 		"LevelAtkPercent": 176,
 		"SizeAtkPercent": 440,
 		"RaceAtkPercent": 30,
 		"MonsterAtkPercent": 0,
-		"ElementalMatkPercent": 535,
-		"RaceMatkPercent": 150,
+		"ElementalMatkPercent": 498,
+		"RaceMatkPercent": 115,
 		"MonsterMatkPercent": 0,
-		"LevelMatkPercent": 366
+		"LevelMatkPercent": 471
 	},
 	"computeattribute": {
 		"StatsPoint": 4151,
 		"RaisingStatsPoint": 4151,
 		"RaisingTStatsPoint": 200,
-		"TransSTR": 165,
+		"TransSTR": 188,
 		"elementalpercent": 0,
 		"sizefix": 75,
 		"enemydef": 0,
@@ -5548,34 +5555,34 @@
 		"SpecialMATK1": 0,
 		"SpecialMATK3": 0,
 		"SpecialINSIGNIAENEMYMATK": 0,
-		"weaponmatk_min": 4837,
-		"weaponmatk_max": 5303,
-		"equipmatk_min": 9670,
-		"equipmatk_max": 10136,
-		"matkpercent_min": 47479,
-		"matkpercent_max": 49767,
-		"finalmatk_min": 953109091,
-		"finalmatk_max": 999037815,
-		"matk1_min": 953109091,
-		"matk1_max": 999037815,
-		"skillmatk_min": 267204133661,
-		"skillmatk_max": 280080251435,
-		"matk2_min": 267204133659,
-		"matk2_max": 280080251433,
-		"matk3_min": 1162337981416,
-		"matk3_max": 1218349093733,
-		"matk4_min": 1162337981416,
-		"matk4_max": 1218349093733,
-		"matk4_avg": 1190343537574.5,
-		"matkmulti_min": 11623379814160,
-		"matkmulti_max": 12183490937330,
-		"matkmulti_avg": 11903435375745,
+		"weaponmatk_min": 4917,
+		"weaponmatk_max": 5383,
+		"equipmatk_min": 9578,
+		"equipmatk_max": 10044,
+		"matkpercent_min": 44154,
+		"matkpercent_max": 46302,
+		"finalmatk_min": 900755682,
+		"finalmatk_max": 944576078,
+		"matk1_min": 900755682,
+		"matk1_max": 944576078,
+		"skillmatk_min": 253679822721,
+		"skillmatk_max": 266020960847,
+		"matk2_min": 253679822719,
+		"matk2_max": 266020960845,
+		"matk3_min": 1103507228827,
+		"matk3_max": 1157191179675,
+		"matk4_min": 1103507228827,
+		"matk4_max": 1157191179675,
+		"matk4_avg": 1130349204251,
+		"matkmulti_min": 11035072288270,
+		"matkmulti_max": 11571911796750,
+		"matkmulti_avg": 11303492042510,
 		"matkmulti_min_DPS": 0,
 		"matkmulti_max_DPS": 0,
-		"matkmulti_DPS": 84990528582819.3,
+		"matkmulti_DPS": 80706933183521.39,
 		"DragonBreathDMG": 0,
 		"DragonBreathDMG_DPS": 0,
-		"CastDEXINT": 1544,
+		"CastDEXINT": 1637,
 		"CastTime": 0,
 		"DelayTime": -0.5,
 		"HitperSec": 7.14,
@@ -5583,19 +5590,19 @@
 		"SpecialMATK2": 0
 	},
 	"status_total": {
-		"STR": 165,
-		"AGI": 251,
-		"VIT": 245,
-		"INT": 512,
-		"DEX": 516,
-		"LUK": 219,
+		"STR": 188,
+		"AGI": 274,
+		"VIT": 268,
+		"INT": 533,
+		"DEX": 552,
+		"LUK": 242,
 		"POW": 179,
 		"STA": 142,
 		"WIS": 200,
 		"SPL": 0,
-		"CON": 364,
+		"CON": 354,
 		"CRT": 121,
-		"S_P_L": 719
+		"S_P_L": 726
 	},
-	"lastedited": "2026-12-23T00:18:56.118Z"
+	"lastedited": "2026-12-23T01:25:15.760Z"
 }
