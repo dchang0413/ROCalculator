@@ -736,8 +736,8 @@
 		{
 			"id": "armor",
 			"itemid": 450526,
-			"label": "Armor",
 			"equiplevel": 2,
+			"label": "Armor",
 			"equipname": "Tiara Follower Dress",
 			"refinelevel": 15,
 			"grade": {
@@ -2380,8 +2380,8 @@
 		{
 			"id": "helm1card",
 			"itemid": 300193,
-			"label": "Headgear Card",
 			"equiplevel": 1,
+			"label": "Headgear Card",
 			"equipname": "Tiara Card",
 			"refinelevel": 0,
 			"grade": {
@@ -3126,10 +3126,10 @@
 		},
 		{
 			"id": "shadowshld",
-			"itemid": 24754,
-			"equiplevel": 1,
+			"itemid": 1270304,
 			"label": "S.Shield",
-			"equipname": "Magical Spell Shadow Shield",
+			"equiplevel": 1,
+			"equipname": "Triple Luck Shadow Shield (Magical)",
 			"refinelevel": 10,
 			"grade": {
 				"id": 0,
@@ -3141,16 +3141,30 @@
 			},
 			"effectlist": [
 				{
-					"EffectNumber": "FLOOR(SHSHIER/2)",
+					"EffectNumber": 7,
 					"EffectType": {
 						"id": "SPL"
 					},
 					"Enable": true
 				},
 				{
-					"EffectNumber": "(SHSHIER>6?3:0)+(SHSHIER>8?3:0)",
+					"EffectNumber": 50,
 					"EffectType": {
-						"id": "SMATK"
+						"id": "Matk"
+					},
+					"Enable": true
+				},
+				{
+					"EffectNumber": 10,
+					"EffectType": {
+						"id": "MatkPercent"
+					},
+					"Enable": true
+				},
+				{
+					"EffectNumber": "(SHSHIER>6?12:0)",
+					"EffectType": {
+						"id": "ElementalMagicPercent"
 					},
 					"Enable": true
 				}
@@ -4010,32 +4024,65 @@
 		},
 		{
 			"id": "armor1",
-			"label": "Armor Enchant",
-			"equiplevel": 1,
-			"equipname": "",
-			"effectlist": [],
 			"itemid": 0,
+			"equiplevel": 1,
+			"label": "Armor Enchant",
+			"equipname": "",
+			"refinelevel": 0,
+			"grade": {
+				"id": 0,
+				"label": "No Grade"
+			},
+			"runeset": {
+				"id": 0,
+				"label": "No Set Effect"
+			},
+			"effectlist": [],
 			"combolist": [],
+			"enchantSlot": 0,
+			"availableEnchants": 0,
 			"baseIndex": "5"
 		},
 		{
 			"id": "armor2",
-			"label": "Armor Enchant",
-			"equiplevel": 1,
-			"equipname": "",
-			"effectlist": [],
 			"itemid": 0,
+			"equiplevel": 1,
+			"label": "Armor Enchant",
+			"equipname": "",
+			"refinelevel": 0,
+			"grade": {
+				"id": 0,
+				"label": "No Grade"
+			},
+			"runeset": {
+				"id": 0,
+				"label": "No Set Effect"
+			},
+			"effectlist": [],
 			"combolist": [],
+			"enchantSlot": 0,
+			"availableEnchants": 0,
 			"baseIndex": "5"
 		},
 		{
 			"id": "armor3",
-			"label": "Armor Enchant",
-			"equiplevel": 1,
-			"equipname": "",
-			"effectlist": [],
 			"itemid": 0,
+			"equiplevel": 1,
+			"label": "Armor Enchant",
+			"equipname": "",
+			"refinelevel": 0,
+			"grade": {
+				"id": 0,
+				"label": "No Grade"
+			},
+			"runeset": {
+				"id": 0,
+				"label": "No Set Effect"
+			},
+			"effectlist": [],
 			"combolist": [],
+			"enchantSlot": 0,
+			"availableEnchants": 0,
 			"baseIndex": "5"
 		},
 		{
@@ -4439,44 +4486,22 @@
 		},
 		{
 			"id": "shadowshld1",
-			"itemid": 0,
-			"equiplevel": 1,
 			"label": "S.Shield Enchant 1",
+			"equiplevel": 1,
 			"equipname": "",
-			"refinelevel": 0,
-			"grade": {
-				"id": 0,
-				"label": "No Grade"
-			},
-			"runeset": {
-				"id": 0,
-				"label": "No Set Effect"
-			},
 			"effectlist": [],
+			"itemid": 0,
 			"combolist": [],
-			"enchantSlot": 0,
-			"availableEnchants": 0,
 			"baseIndex": "38"
 		},
 		{
 			"id": "shadowshld2",
-			"itemid": 0,
-			"equiplevel": 1,
 			"label": "S.Shield Enchant 2",
+			"equiplevel": 1,
 			"equipname": "",
-			"refinelevel": 0,
-			"grade": {
-				"id": 0,
-				"label": "No Grade"
-			},
-			"runeset": {
-				"id": 0,
-				"label": "No Set Effect"
-			},
 			"effectlist": [],
+			"itemid": 0,
 			"combolist": [],
-			"enchantSlot": 0,
-			"availableEnchants": 0,
 			"baseIndex": "38"
 		},
 		{
@@ -4857,9 +4882,19 @@
 		},
 		{
 			"id": "armorenchant",
-			"label": "Armor Line Enchant",
+			"itemid": 0,
 			"equiplevel": 1,
+			"label": "Armor Line Enchant",
 			"equipname": "LINE ENCHANT",
+			"refinelevel": 0,
+			"grade": {
+				"id": 0,
+				"label": "No Grade"
+			},
+			"runeset": {
+				"id": 0,
+				"label": "No Set Effect"
+			},
 			"effectlist": [
 				{
 					"EffectNumber": 13,
@@ -4883,8 +4918,9 @@
 					"Enable": true
 				}
 			],
-			"itemid": 0,
 			"combolist": [],
+			"enchantSlot": 0,
+			"availableEnchants": 0,
 			"baseIndex": "5"
 		},
 		{
@@ -5061,31 +5097,27 @@
 		},
 		{
 			"id": "shieldshadowenchant",
-			"itemid": 0,
-			"equiplevel": 1,
 			"label": "Shield Shadow Line Enchant",
+			"equiplevel": 1,
 			"equipname": "LINE ENCHANT",
-			"refinelevel": 0,
-			"grade": {
-				"id": 0,
-				"label": "No Grade"
-			},
-			"runeset": {
-				"id": 0,
-				"label": "No Set Effect"
-			},
 			"effectlist": [
 				{
-					"EffectNumber": 3,
+					"EffectNumber": 12,
+					"EffectType": {
+						"id": "SPL"
+					},
+					"Enable": true
+				},
+				{
+					"EffectNumber": 18,
 					"EffectType": {
 						"id": "MatkPercent"
 					},
 					"Enable": true
 				}
 			],
+			"itemid": 0,
 			"combolist": [],
-			"enchantSlot": 0,
-			"availableEnchants": 0,
 			"baseIndex": "38"
 		},
 		{
@@ -5370,7 +5402,7 @@
 	},
 	"Option": {
 		"MagnumPoison2Value": 0,
-		"SkillPercent": 28163.2,
+		"SkillPercent": 28363.4,
 		"SkillFormulaError": "",
 		"EquipSkillAddDamage": 335,
 		"BaseCriticalValue": 40,
@@ -5428,19 +5460,19 @@
 		"SO_EL_CONTROL(Lv1)",
 		"EM_SUMMON_ELEMENTAL_ARDOR"
 	],
-	"Damage": "11,035,072,288,270 ~ 11,571,911,796,750",
-	"DamageDPS": "80,706,933,183,521",
+	"Damage": "11,969,315,590,700 ~ 12,545,409,549,290",
+	"DamageDPS": "87,517,568,749,764",
 	"NormalAttackDPS": 0,
-	"SkillDamageAvg": "11,303,492,042,510",
+	"SkillDamageAvg": "12,257,362,569,995",
 	"attribute": {
 		"StatusATK": 1339,
 		"WeaponATK": 1351,
-		"StatusMATK": 4684,
-		"WeaponMATK": 5127,
+		"StatusMATK": 4739,
+		"WeaponMATK": 5177,
 		"ATK": 885,
-		"MATK": 4661,
+		"MATK": 4711,
 		"ATKP": 6,
-		"MATKP": 361,
+		"MATKP": 383,
 		"DEF": 0,
 		"MDEF": 0,
 		"HP": 30160,
@@ -5448,7 +5480,7 @@
 		"SP": 217,
 		"SPP": 40,
 		"PATK": 262,
-		"SMATK": 701,
+		"SMATK": 695,
 		"CRIDR": 40,
 		"RES": 0,
 		"MRES": 0,
@@ -5478,7 +5510,7 @@
 		"BYPASSMRES": 0,
 		"WeaponPerfection": 0,
 		"WeaponOccult": 0,
-		"ElementalMagicPercent": 390,
+		"ElementalMagicPercent": 402,
 		"SizeMatkPercent": 608,
 		"ElementalAtkPercent": 50,
 		"LevelAtkPercent": 176,
@@ -5555,31 +5587,31 @@
 		"SpecialMATK1": 0,
 		"SpecialMATK3": 0,
 		"SpecialINSIGNIAENEMYMATK": 0,
-		"weaponmatk_min": 4917,
-		"weaponmatk_max": 5383,
-		"equipmatk_min": 9578,
-		"equipmatk_max": 10044,
-		"matkpercent_min": 44154,
-		"matkpercent_max": 46302,
-		"finalmatk_min": 900755682,
-		"finalmatk_max": 944576078,
-		"matk1_min": 900755682,
-		"matk1_max": 944576078,
-		"skillmatk_min": 253679822721,
-		"skillmatk_max": 266020960847,
-		"matk2_min": 253679822719,
-		"matk2_max": 266020960845,
-		"matk3_min": 1103507228827,
-		"matk3_max": 1157191179675,
-		"matk4_min": 1103507228827,
-		"matk4_max": 1157191179675,
-		"matk4_avg": 1130349204251,
-		"matkmulti_min": 11035072288270,
-		"matkmulti_max": 11571911796750,
-		"matkmulti_avg": 11303492042510,
+		"weaponmatk_min": 4972,
+		"weaponmatk_max": 5438,
+		"equipmatk_min": 9683,
+		"equipmatk_max": 10149,
+		"matkpercent_min": 46768,
+		"matkpercent_max": 49019,
+		"finalmatk_min": 970125446,
+		"finalmatk_max": 1016818459,
+		"matk1_min": 970125446,
+		"matk1_max": 1016818459,
+		"skillmatk_min": 275156680248,
+		"skillmatk_max": 288400219526,
+		"matk2_min": 275156680246,
+		"matk2_max": 288400219524,
+		"matk3_min": 1196931559070,
+		"matk3_max": 1254540954929,
+		"matk4_min": 1196931559070,
+		"matk4_max": 1254540954929,
+		"matk4_avg": 1225736256999.5,
+		"matkmulti_min": 11969315590700,
+		"matkmulti_max": 12545409549290,
+		"matkmulti_avg": 12257362569995,
 		"matkmulti_min_DPS": 0,
 		"matkmulti_max_DPS": 0,
-		"matkmulti_DPS": 80706933183521.39,
+		"matkmulti_DPS": 87517568749764.3,
 		"DragonBreathDMG": 0,
 		"DragonBreathDMG_DPS": 0,
 		"CastDEXINT": 1637,
@@ -5602,7 +5634,7 @@
 		"SPL": 0,
 		"CON": 354,
 		"CRT": 121,
-		"S_P_L": 726
+		"S_P_L": 737
 	},
-	"lastedited": "2026-12-23T01:25:15.760Z"
+	"lastedited": "2026-12-23T01:56:18.603Z"
 }

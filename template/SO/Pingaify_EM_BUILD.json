@@ -736,8 +736,8 @@
 		{
 			"id": "armor",
 			"itemid": 450526,
-			"label": "Armor",
 			"equiplevel": 2,
+			"label": "Armor",
 			"equipname": "Tiara Follower Dress",
 			"refinelevel": 15,
 			"grade": {
@@ -1006,8 +1006,8 @@
 		{
 			"id": "robe",
 			"itemid": 480823,
-			"label": "Garment",
 			"equiplevel": 2,
+			"label": "Garment",
 			"equipname": "Abysmal Follower Cape",
 			"refinelevel": 15,
 			"grade": {
@@ -2380,8 +2380,8 @@
 		{
 			"id": "helm1card",
 			"itemid": 300193,
-			"label": "Headgear Card",
 			"equiplevel": 1,
+			"label": "Headgear Card",
 			"equipname": "Tiara Card",
 			"refinelevel": 0,
 			"grade": {
@@ -3093,10 +3093,10 @@
 		},
 		{
 			"id": "shadowshld",
-			"itemid": 24754,
-			"equiplevel": 1,
+			"itemid": 1270304,
 			"label": "S.Shield",
-			"equipname": "Magical Spell Shadow Shield",
+			"equiplevel": 1,
+			"equipname": "Triple Luck Shadow Shield (Magical)",
 			"refinelevel": 10,
 			"grade": {
 				"id": 0,
@@ -3108,16 +3108,30 @@
 			},
 			"effectlist": [
 				{
-					"EffectNumber": "FLOOR(SHSHIER/2)",
+					"EffectNumber": 7,
 					"EffectType": {
 						"id": "SPL"
 					},
 					"Enable": true
 				},
 				{
-					"EffectNumber": "(SHSHIER>6?3:0)+(SHSHIER>8?3:0)",
+					"EffectNumber": 50,
 					"EffectType": {
-						"id": "SMATK"
+						"id": "Matk"
+					},
+					"Enable": true
+				},
+				{
+					"EffectNumber": 10,
+					"EffectType": {
+						"id": "MatkPercent"
+					},
+					"Enable": true
+				},
+				{
+					"EffectNumber": "(SHSHIER>6?12:0)",
+					"EffectType": {
+						"id": "ElementalMagicPercent"
 					},
 					"Enable": true
 				}
@@ -3977,62 +3991,128 @@
 		},
 		{
 			"id": "armor1",
-			"label": "Armor Enchant",
-			"equiplevel": 1,
-			"equipname": "",
-			"effectlist": [],
 			"itemid": 0,
+			"equiplevel": 1,
+			"label": "Armor Enchant",
+			"equipname": "",
+			"refinelevel": 0,
+			"grade": {
+				"id": 0,
+				"label": "No Grade"
+			},
+			"runeset": {
+				"id": 0,
+				"label": "No Set Effect"
+			},
+			"effectlist": [],
 			"combolist": [],
+			"enchantSlot": 0,
+			"availableEnchants": 0,
 			"baseIndex": "5"
 		},
 		{
 			"id": "armor2",
-			"label": "Armor Enchant",
-			"equiplevel": 1,
-			"equipname": "",
-			"effectlist": [],
 			"itemid": 0,
+			"equiplevel": 1,
+			"label": "Armor Enchant",
+			"equipname": "",
+			"refinelevel": 0,
+			"grade": {
+				"id": 0,
+				"label": "No Grade"
+			},
+			"runeset": {
+				"id": 0,
+				"label": "No Set Effect"
+			},
+			"effectlist": [],
 			"combolist": [],
+			"enchantSlot": 0,
+			"availableEnchants": 0,
 			"baseIndex": "5"
 		},
 		{
 			"id": "armor3",
-			"label": "Armor Enchant",
-			"equiplevel": 1,
-			"equipname": "",
-			"effectlist": [],
 			"itemid": 0,
+			"equiplevel": 1,
+			"label": "Armor Enchant",
+			"equipname": "",
+			"refinelevel": 0,
+			"grade": {
+				"id": 0,
+				"label": "No Grade"
+			},
+			"runeset": {
+				"id": 0,
+				"label": "No Set Effect"
+			},
+			"effectlist": [],
 			"combolist": [],
+			"enchantSlot": 0,
+			"availableEnchants": 0,
 			"baseIndex": "5"
 		},
 		{
 			"id": "garment1",
-			"label": "Garment Enchant",
-			"equiplevel": 1,
-			"equipname": "",
-			"effectlist": [],
 			"itemid": 0,
+			"equiplevel": 1,
+			"label": "Garment Enchant",
+			"equipname": "",
+			"refinelevel": 0,
+			"grade": {
+				"id": 0,
+				"label": "No Grade"
+			},
+			"runeset": {
+				"id": 0,
+				"label": "No Set Effect"
+			},
+			"effectlist": [],
 			"combolist": [],
+			"enchantSlot": 0,
+			"availableEnchants": 0,
 			"baseIndex": "6"
 		},
 		{
 			"id": "garment2",
-			"label": "Garment Enchant",
-			"equiplevel": 1,
-			"equipname": "",
-			"effectlist": [],
 			"itemid": 0,
+			"equiplevel": 1,
+			"label": "Garment Enchant",
+			"equipname": "",
+			"refinelevel": 0,
+			"grade": {
+				"id": 0,
+				"label": "No Grade"
+			},
+			"runeset": {
+				"id": 0,
+				"label": "No Set Effect"
+			},
+			"effectlist": [],
 			"combolist": [],
+			"enchantSlot": 0,
+			"availableEnchants": 0,
 			"baseIndex": "6"
 		},
 		{
 			"id": "garment3",
-			"label": "Garment Enchant",
-			"equiplevel": 1,
-			"equipname": "",
-			"effectlist": [],
 			"itemid": 0,
+			"equiplevel": 1,
+			"label": "Garment Enchant",
+			"equipname": "",
+			"refinelevel": 0,
+			"grade": {
+				"id": 0,
+				"label": "No Grade"
+			},
+			"runeset": {
+				"id": 0,
+				"label": "No Set Effect"
+			},
+			"effectlist": [],
 			"combolist": [],
+			"enchantSlot": 0,
+			"availableEnchants": 0,
 			"baseIndex": "6"
 		},
 		{
@@ -4373,44 +4453,22 @@
 		},
 		{
 			"id": "shadowshld1",
-			"itemid": 0,
-			"equiplevel": 1,
 			"label": "S.Shield Enchant 1",
+			"equiplevel": 1,
 			"equipname": "",
-			"refinelevel": 0,
-			"grade": {
-				"id": 0,
-				"label": "No Grade"
-			},
-			"runeset": {
-				"id": 0,
-				"label": "No Set Effect"
-			},
 			"effectlist": [],
+			"itemid": 0,
 			"combolist": [],
-			"enchantSlot": 0,
-			"availableEnchants": 0,
 			"baseIndex": "38"
 		},
 		{
 			"id": "shadowshld2",
-			"itemid": 0,
-			"equiplevel": 1,
 			"label": "S.Shield Enchant 2",
+			"equiplevel": 1,
 			"equipname": "",
-			"refinelevel": 0,
-			"grade": {
-				"id": 0,
-				"label": "No Grade"
-			},
-			"runeset": {
-				"id": 0,
-				"label": "No Set Effect"
-			},
 			"effectlist": [],
+			"itemid": 0,
 			"combolist": [],
-			"enchantSlot": 0,
-			"availableEnchants": 0,
 			"baseIndex": "38"
 		},
 		{
@@ -4791,9 +4849,19 @@
 		},
 		{
 			"id": "armorenchant",
-			"label": "Armor Line Enchant",
+			"itemid": 0,
 			"equiplevel": 1,
+			"label": "Armor Line Enchant",
 			"equipname": "LINE ENCHANT",
+			"refinelevel": 0,
+			"grade": {
+				"id": 0,
+				"label": "No Grade"
+			},
+			"runeset": {
+				"id": 0,
+				"label": "No Set Effect"
+			},
 			"effectlist": [
 				{
 					"EffectNumber": 13,
@@ -4817,15 +4885,26 @@
 					"Enable": true
 				}
 			],
-			"itemid": 0,
 			"combolist": [],
+			"enchantSlot": 0,
+			"availableEnchants": 0,
 			"baseIndex": "5"
 		},
 		{
 			"id": "garmentenchant",
-			"label": "Garment Line Enchant",
+			"itemid": 0,
 			"equiplevel": 1,
+			"label": "Garment Line Enchant",
 			"equipname": "LINE ENCHANT",
+			"refinelevel": 0,
+			"grade": {
+				"id": 0,
+				"label": "No Grade"
+			},
+			"runeset": {
+				"id": 0,
+				"label": "No Set Effect"
+			},
 			"effectlist": [
 				{
 					"EffectNumber": 15,
@@ -4842,8 +4921,9 @@
 					"Enable": true
 				}
 			],
-			"itemid": 0,
 			"combolist": [],
+			"enchantSlot": 0,
+			"availableEnchants": 0,
 			"baseIndex": "6"
 		},
 		{
@@ -4984,31 +5064,27 @@
 		},
 		{
 			"id": "shieldshadowenchant",
-			"itemid": 0,
-			"equiplevel": 1,
 			"label": "Shield Shadow Line Enchant",
+			"equiplevel": 1,
 			"equipname": "LINE ENCHANT",
-			"refinelevel": 0,
-			"grade": {
-				"id": 0,
-				"label": "No Grade"
-			},
-			"runeset": {
-				"id": 0,
-				"label": "No Set Effect"
-			},
 			"effectlist": [
 				{
-					"EffectNumber": 3,
+					"EffectNumber": 12,
+					"EffectType": {
+						"id": "SPL"
+					},
+					"Enable": true
+				},
+				{
+					"EffectNumber": 18,
 					"EffectType": {
 						"id": "MatkPercent"
 					},
 					"Enable": true
 				}
 			],
+			"itemid": 0,
 			"combolist": [],
-			"enchantSlot": 0,
-			"availableEnchants": 0,
 			"baseIndex": "38"
 		},
 		{
@@ -5351,19 +5427,19 @@
 		"SO_EL_CONTROL(Lv1)",
 		"EM_SUMMON_ELEMENTAL_ARDOR"
 	],
-	"Damage": "2,290,334,677,974 ~ 2,401,816,178,020",
-	"DamageDPS": "16,750,978,555,899",
+	"Damage": "2,475,045,056,267 ~ 2,594,130,553,763",
+	"DamageDPS": "18,096,956,927,807",
 	"NormalAttackDPS": 0,
-	"SkillDamageAvg": "2,346,075,427,997",
+	"SkillDamageAvg": "2,534,587,805,015",
 	"attribute": {
 		"StatusATK": 1339,
 		"WeaponATK": 1351,
-		"StatusMATK": 4684,
-		"WeaponMATK": 5127,
+		"StatusMATK": 4739,
+		"WeaponMATK": 5177,
 		"ATK": 885,
-		"MATK": 4661,
+		"MATK": 4711,
 		"ATKP": 26,
-		"MATKP": 341,
+		"MATKP": 363,
 		"DEF": 0,
 		"MDEF": 0,
 		"HP": 30160,
@@ -5371,7 +5447,7 @@
 		"SP": 217,
 		"SPP": 40,
 		"PATK": 262,
-		"SMATK": 701,
+		"SMATK": 695,
 		"CRIDR": 40,
 		"RES": 0,
 		"MRES": 0,
@@ -5401,7 +5477,7 @@
 		"BYPASSMRES": 0,
 		"WeaponPerfection": 0,
 		"WeaponOccult": 0,
-		"ElementalMagicPercent": 365,
+		"ElementalMagicPercent": 377,
 		"SizeMatkPercent": 608,
 		"ElementalAtkPercent": 50,
 		"LevelAtkPercent": 176,
@@ -5478,31 +5554,31 @@
 		"SpecialMATK1": 0,
 		"SpecialMATK3": 0,
 		"SpecialINSIGNIAENEMYMATK": 0,
-		"weaponmatk_min": 4917,
-		"weaponmatk_max": 5383,
-		"equipmatk_min": 9578,
-		"equipmatk_max": 10044,
-		"matkpercent_min": 42238,
-		"matkpercent_max": 44294,
-		"finalmatk_min": 797195770,
-		"finalmatk_max": 835999086,
-		"matk1_min": 797195770,
-		"matk1_max": 835999086,
-		"skillmatk_min": 80787819331,
-		"skillmatk_max": 84720147375,
-		"matk2_min": 80787819329,
-		"matk2_max": 84720147373,
-		"matk3_min": 327190668282,
-		"matk3_max": 343116596860,
-		"matk4_min": 327190668282,
-		"matk4_max": 343116596860,
-		"matk4_avg": 335153632571,
-		"matkmulti_min": 2290334677974,
-		"matkmulti_max": 2401816178020,
-		"matkmulti_avg": 2346075427997,
+		"weaponmatk_min": 4972,
+		"weaponmatk_max": 5438,
+		"equipmatk_min": 9683,
+		"equipmatk_max": 10149,
+		"matkpercent_min": 44832,
+		"matkpercent_max": 46989,
+		"finalmatk_min": 861487829,
+		"finalmatk_max": 902937865,
+		"matk1_min": 861487829,
+		"matk1_max": 902937865,
+		"skillmatk_min": 87303176590,
+		"skillmatk_max": 91503723239,
+		"matk2_min": 87303176588,
+		"matk2_max": 91503723237,
+		"matk3_min": 353577865181,
+		"matk3_max": 370590079109,
+		"matk4_min": 353577865181,
+		"matk4_max": 370590079109,
+		"matk4_avg": 362083972145,
+		"matkmulti_min": 2475045056267,
+		"matkmulti_max": 2594130553763,
+		"matkmulti_avg": 2534587805015,
 		"matkmulti_min_DPS": 0,
 		"matkmulti_max_DPS": 0,
-		"matkmulti_DPS": 16750978555898.58,
+		"matkmulti_DPS": 18096956927807.09,
 		"DragonBreathDMG": 0,
 		"DragonBreathDMG_DPS": 0,
 		"CastDEXINT": 1637,
@@ -5525,7 +5601,7 @@
 		"SPL": 0,
 		"CON": 354,
 		"CRT": 121,
-		"S_P_L": 726
+		"S_P_L": 737
 	},
-	"lastedited": "2026-12-23T00:18:44.880Z"
+	"lastedited": "2026-12-23T01:56:31.718Z"
 }
