@@ -5757,6 +5757,74 @@
 
                         <el-row class="titlebox" type="flex" align="middle" justify="center"
                             style="height:40px; padding: 0px 5px;">
+                            <el-col class="textcenter" :span="6">
+                            </el-col>
+                            <el-col class="textcenter" :span="12">
+                                <span class="textcenter">Auto Cast</span>
+                            </el-col>
+                            <el-col class="textcenter" :span="6" style="text-align: right;">
+                                <el-button v-on:click="AddAutoCast()" size="small">
+                                    Add
+                                </el-button>
+                            </el-col>
+                        </el-row>
+                        <el-row>
+                            <div class="boxborder OptionBlock">
+                                <el-row v-if="autocastlist.length==0" class="statusbox" :gutter="4" type="flex" align="middle">
+                                    <el-col class="textcenter" :span="24">No Auto Cast</el-col>
+                                </el-row>
+                                <div v-for="(ac, index) in autocastlist" v-bind:key="ac.uid" class="autocast-entry">
+                                    <el-row class="statusbox bg-purple-light" :gutter="4" type="flex" align="middle">
+                                        <el-col :span="5">
+                                            <el-select v-model="ac.trigger" v-on:change="onAutoCastChange" size="small"
+                                                placeholder="Trigger">
+                                                <el-option label="OnBasic" value="basic"></el-option>
+                                                <el-option label="OnSkill" value="skill"></el-option>
+                                            </el-select>
+                                        </el-col>
+                                        <el-col :span="3">
+                                            <el-input v-model.number="ac.chance" v-on:change="onAutoCastChange"
+                                                size="small" maxlength="3" placeholder="%">
+                                            </el-input>
+                                        </el-col>
+                                        <el-col class="textcenter" :span="1">%</el-col>
+                                        <el-col :span="8">
+                                            <el-select v-model="ac.skillid" filterable remote size="small"
+                                                default-first-option :remote-method="AutoCastSkillSearch"
+                                                v-on:focus="AutoCastSkillSearch('')"
+                                                v-on:change="onAutoCastSkillSelect(ac)"
+                                                placeholder="Type to search" no-match-text="No matching skill"
+                                                no-data-text="No matching skill">
+                                                <template v-for="group in AutoCastSkillGroups">
+                                                    <el-option v-if="group.version!=0" disabled class="textcenter"
+                                                        :key="'ver'+group.version" :value="'ver'+group.version"
+                                                        :label="'Update Version '+group.version">--- Update Version
+                                                        {{ group.version }} ---</el-option>
+                                                    <el-option v-for="item in group.items" :key="item.skill.id"
+                                                        :label="item.skill.name" :value="item.skill.id">
+                                                        <span style="float: left">{{ item.skill.name }}</span>
+                                                        <span style="float: right; color: #8492a6; font-size: 13px; margin-left: 16px">{{ item.skill.class }}</span>
+                                                    </el-option>
+                                                </template>
+                                            </el-select>
+                                        </el-col>
+                                        <el-col class="textcenter" :span="2">Lvl</el-col>
+                                        <el-col :span="2">
+                                            <el-input v-model.number="ac.level" v-on:change="onAutoCastChange"
+                                                size="small" maxlength="2" placeholder="Lvl">
+                                            </el-input>
+                                        </el-col>
+                                        <el-col class="textcenter" :span="3">
+                                            <el-button v-on:click="RemoveAutoCast(index)" icon="el-icon-delete"
+                                                type="danger" size="mini"></el-button>
+                                        </el-col>
+                                    </el-row>
+                                </div>
+                            </div>
+                        </el-row>
+
+                        <el-row class="titlebox" type="flex" align="middle" justify="center"
+                            style="height:40px; padding: 0px 5px;">
                             <el-col class="textcenter" :span="9">
                             </el-col>
                             <el-col class="textcenter" :span="6">
@@ -9386,13 +9454,40 @@
                                             <span>{{ computeattribute.atkmulti_DPS | currency }}</span>
                                         </el-col>
                                     </el-row>
+                                    <el-row v-if="status.ASPD!=0 && autocastlist.length>0" class="statusbox" type="flex" align="middle"
+                                        justify="space-around" style="min-height:40px;">
+                                        <el-col class="bg-purple" :span="10" style="text-align: right;">
+                                            <span>Auto Cast Total Damage</span>
+                                        </el-col>
+                                        <el-col class="textcenter" :span="10">
+                                            <span>{{ computeattribute.autocast_total_dmg | currency }}</span>
+                                        </el-col>
+                                    </el-row>
+                                    <el-row v-if="status.ASPD!=0 && autocastlist.length>0" class="statusbox" type="flex" align="middle"
+                                        justify="space-around" style="min-height:40px;">
+                                        <el-col class="" :span="10" style="text-align: right;">
+                                            <span>Auto Cast DPS</span>
+                                        </el-col>
+                                        <el-col class="textcenter" :span="10">
+                                            <span>{{ computeattribute.autocast_DPS | currency }}</span>
+                                        </el-col>
+                                    </el-row>
+                                    <el-row v-if="status.ASPD!=0 && autocastlist.length>0" class="statusbox" type="flex" align="middle"
+                                        justify="space-around" style="min-height:40px;">
+                                        <el-col class="" :span="10" style="text-align: right;">
+                                            <span>Total DPS</span>
+                                        </el-col>
+                                        <el-col class="textcenter" :span="10">
+                                            <span>{{ computeattribute.total_DPS | currency }}</span>
+                                        </el-col>
+                                    </el-row>
                                     <el-row v-if="status.ASPD!=0 && computeattribute.atkmulti_DPS>0" class="statusbox" type="flex" align="middle"
                                         justify="space-around" style="min-height:40px;">
                                         <el-col class="bg-purple" :span="10" style="text-align: right;">
                                             <span>Target Kill Time</span>
                                         </el-col>
                                         <el-col class="textcenter" :span="10">
-                                            <span>{{ enemyattribute.hp / computeattribute.atkmulti_DPS | damageToTime }}</span>
+                                            <span>{{ enemyattribute.hp / computeattribute.total_DPS | damageToTime }}</span>
                                         </el-col>
                                     </el-row>
                                 </div>
@@ -9513,13 +9608,40 @@
                                             <span>{{ computeattribute.matkmulti_DPS | currency }}</span>
                                         </el-col>
                                     </el-row>
+                                    <el-row v-if="status.ASPD!=0 && autocastlist.length>0" class="statusbox" type="flex" align="middle"
+                                        justify="space-around" style="min-height:40px;">
+                                        <el-col class="bg-purple" :span="10" style="text-align: right;">
+                                            <span>Auto Cast Total Damage</span>
+                                        </el-col>
+                                        <el-col class="textcenter" :span="10">
+                                            <span>{{ computeattribute.autocast_total_dmg | currency }}</span>
+                                        </el-col>
+                                    </el-row>
+                                    <el-row v-if="status.ASPD!=0 && autocastlist.length>0" class="statusbox" type="flex" align="middle"
+                                        justify="space-around" style="min-height:40px;">
+                                        <el-col class="" :span="10" style="text-align: right;">
+                                            <span>Auto Cast DPS</span>
+                                        </el-col>
+                                        <el-col class="textcenter" :span="10">
+                                            <span>{{ computeattribute.autocast_DPS | currency }}</span>
+                                        </el-col>
+                                    </el-row>
+                                    <el-row v-if="status.ASPD!=0 && autocastlist.length>0" class="statusbox" type="flex" align="middle"
+                                        justify="space-around" style="min-height:40px;">
+                                        <el-col class="" :span="10" style="text-align: right;">
+                                            <span>Total DPS</span>
+                                        </el-col>
+                                        <el-col class="textcenter" :span="10">
+                                            <span>{{ computeattribute.total_DPS | currency }}</span>
+                                        </el-col>
+                                    </el-row>
                                     <el-row v-if="status.ASPD!=0 && computeattribute.matkmulti_DPS>0" class="statusbox" type="flex" align="middle"
                                         justify="space-around" style="min-height:40px;">
                                         <el-col class="bg-purple" :span="10" style="text-align: right;">
                                             <span>Target Kill Time</span>
                                         </el-col>
                                         <el-col class="textcenter" :span="10">
-                                            <span>{{ enemyattribute.hp / computeattribute.matkmulti_DPS | damageToTime }}</span>
+                                            <span>{{ enemyattribute.hp / computeattribute.total_DPS | damageToTime }}</span>
                                         </el-col>
                                     </el-row>
                                 </div>
@@ -9549,13 +9671,40 @@
                                             <span>{{computeattribute.DragonBreathDMG_DPS | currency }}</span>
                                         </el-col>
                                     </el-row>
+                                    <el-row v-if="status.ASPD!=0 && autocastlist.length>0" class="statusbox" type="flex" align="middle"
+                                        justify="space-around" style="min-height:40px;">
+                                        <el-col class="bg-purple" :span="10" style="text-align: right;">
+                                            <span>Auto Cast Total Damage</span>
+                                        </el-col>
+                                        <el-col class="textcenter" :span="10">
+                                            <span>{{ computeattribute.autocast_total_dmg | currency }}</span>
+                                        </el-col>
+                                    </el-row>
+                                    <el-row v-if="status.ASPD!=0 && autocastlist.length>0" class="statusbox" type="flex" align="middle"
+                                        justify="space-around" style="min-height:40px;">
+                                        <el-col class="" :span="10" style="text-align: right;">
+                                            <span>Auto Cast DPS</span>
+                                        </el-col>
+                                        <el-col class="textcenter" :span="10">
+                                            <span>{{ computeattribute.autocast_DPS | currency }}</span>
+                                        </el-col>
+                                    </el-row>
+                                    <el-row v-if="status.ASPD!=0 && autocastlist.length>0" class="statusbox" type="flex" align="middle"
+                                        justify="space-around" style="min-height:40px;">
+                                        <el-col class="" :span="10" style="text-align: right;">
+                                            <span>Total DPS</span>
+                                        </el-col>
+                                        <el-col class="textcenter" :span="10">
+                                            <span>{{ computeattribute.total_DPS | currency }}</span>
+                                        </el-col>
+                                    </el-row>
                                     <el-row v-if="status.ASPD!=0 && computeattribute.DragonBreathDMG_DPS>0" class="statusbox" type="flex" align="middle"
                                         justify="space-around" style="min-height:40px;">
                                         <el-col class="bg-purple" :span="10" style="text-align: right;">
                                             <span>Target Kill Time</span>
                                         </el-col>
                                         <el-col class="textcenter" :span="10">
-                                            <span>{{ enemyattribute.hp / computeattribute.DragonBreathDMG_DPS | damageToTime }}</span>
+                                            <span>{{ enemyattribute.hp / computeattribute.total_DPS | damageToTime }}</span>
                                         </el-col>
                                     </el-row>
                                 </div>
@@ -10254,6 +10403,11 @@
                 StoreDB_Skill: [],
                 StoreDB_JobMapedSkill: [],
                 JobMapedSkillId: '',
+                // Auto Cast: skills that proc off basic attacks or off the main skill.
+                autocastlist: [],           // { uid, trigger: 'basic'|'skill', chance, skillid, level }
+                autocastresult: [],         // computed per entry, same order as autocastlist
+                AutoCastSkillOptions: [],
+                IsSkillSandbox: false,      // true while an isolated (side) skill calculation is running
 
                 DefaultDB_SupportSkill: [],
                 SupportSkill_JobMaped: [],
@@ -11360,6 +11514,9 @@
                     NADamageCRI_min: 0,
                     NADamageCRI_max: 0,
                     normalattack_DPS: 0,
+                    autocast_total_dmg: 0,  // sum of every auto cast skill's damage per cast
+                    autocast_DPS: 0,        // expected auto cast damage per second, all entries
+                    total_DPS: 0,           // main skill DPS + autocast_DPS
 
                     atkc8_min: 0,// x ( 1 + 技能增傷的卡裝%) x ( 1 + 技能增傷的技能% )
                     atkc8_max: 0,
@@ -11691,7 +11848,7 @@
                                 .join(",")
                             skill_list = `this.mergeSkillArray(${skill_list})`;
                             skills = eval(this.SkillFormulaReplace(skill_list));
-                            this.onChangeGear(skills);
+                            if (!this.IsSkillSandbox) this.onChangeGear(skills);
                         } else {
                             /*
                             result = Enumerable.From(this.equipspartlist)
@@ -12307,7 +12464,7 @@
                     
                     this.$set(this.clone, 'SkillName', this.skill.name);
                     this.$set(this.clone, 'level', this.status.Level);
-                    this.$set(this.clone, 'dps', Math.max(this.computeattribute.matkmulti_DPS,this.computeattribute.DragonBreathDMG_DPS,this.computeattribute.atkmulti_DPS));
+                    this.$set(this.clone, 'dps', this.getSkillDPS());
                     this.$set(this.clone, 'skilldamageavg', this.getSkillDamageAvg());
                     this.$set(this.clone, 'aspd', this.status.ASPD);
                     this.$set(this.clone, 'delay', this.attribute['GCD']);
@@ -14174,7 +14331,14 @@
 
                     console.log("onSelectEnemy: " + this.enemyattribute.elemental);
                 },
-                onSkillPercentChange() {
+                // Main damage calculation.
+                // Called with no argument (or a UI event payload) it calculates the current main skill.
+                // Called with { calcSkill: <skill object>, level: <optional skill level> } it calculates
+                // that skill instead and returns its numbers, leaving every other object untouched.
+                onSkillPercentChange(request) {
+                    if (request && typeof request === 'object' && request.calcSkill) {
+                        return this.ComputeSkillDamageIsolated(request.calcSkill, request.level);
+                    }
                     if (this.skill.hitnumber == '') this.skill.hitnumber = 1;
                     if (this.skill.level == '') this.skill.level = 1;
                     var _formula = this.skill.formula;
@@ -14188,9 +14352,11 @@
                     }
                     this.ComputeASPD();
                     this.ComputeCastDelay();
-                    this.ClosePanel('ATKPanel');
-                    this.ClosePanel('MATKPanel');
-                    this.ClosePanel('DragonBreathPanel');
+                    if (!this.IsSkillSandbox) {
+                        this.ClosePanel('ATKPanel');
+                        this.ClosePanel('MATKPanel');
+                        this.ClosePanel('DragonBreathPanel');
+                    }
                     this.resetDamage();
                     switch (this.skill.DamageTypeIdx) {
                         case 0:
@@ -14215,7 +14381,7 @@
                                 this.computeattribute.SkillDamageCRI_max,
                             );
 
-                            this.OpenPanel('ATKPanel');
+                            if (!this.IsSkillSandbox) this.OpenPanel('ATKPanel');
                             break;
                         case 1:
                             var _Damage;
@@ -14246,13 +14412,163 @@
                                 this.computeattribute.matkmulti_max
                             );
 
-                            this.OpenPanel('MATKPanel');
+                            if (!this.IsSkillSandbox) this.OpenPanel('MATKPanel');
                             break;
                         case 2:
                             this.ComputeDRAGONBREATH();
-                            this.OpenPanel('DragonBreathPanel');
+                            if (!this.IsSkillSandbox) this.OpenPanel('DragonBreathPanel');
                             break;
                     }
+                    if (!this.IsSkillSandbox) this.ComputeAutoCast();
+                },
+                // Everything the calculation pipeline writes to. Flat objects are saved by reference
+                // and by value, because some are replaced and some are mutated in place.
+                SnapshotCalcState() {
+                    const flat = ['option', 'skilloption', 'attribute', 'computeattribute', 'status',
+                        'status_add', 'status_job', 'status_total'];
+                    const snap = { flat: {}, refs: {} };
+                    flat.forEach(k => { snap.flat[k] = { ref: this[k], vals: Object.assign({}, this[k]) }; });
+                    ['skill', 'computeRecord', 'ClassInfo', 'EquipAndComboEffectList'].forEach(k => { snap.refs[k] = this[k]; });
+                    snap.effects = this.effecttypelist.map(e => [e.totalvalue, e.processedtotalvalue]);
+                    return snap;
+                },
+                RestoreCalcState(snap) {
+                    Object.keys(snap.refs).forEach(k => { if (this[k] !== snap.refs[k]) this[k] = snap.refs[k]; });
+                    Object.keys(snap.flat).forEach(k => {
+                        const { ref, vals } = snap.flat[k];
+                        if (this[k] !== ref) this[k] = ref;
+                        Object.keys(ref).forEach(key => { if (!(key in vals)) this.$delete(ref, key); });
+                        Object.keys(vals).forEach(key => { if (ref[key] !== vals[key]) ref[key] = vals[key]; });
+                    });
+                    this.effecttypelist.forEach((e, i) => {
+                        if (e.totalvalue !== snap.effects[i][0]) e.totalvalue = snap.effects[i][0];
+                        if (e.processedtotalvalue !== snap.effects[i][1]) e.processedtotalvalue = snap.effects[i][1];
+                    });
+                },
+                // Runs the whole pipeline (gear effects -> buffs -> stats -> damage) for another skill,
+                // collects its damage, then puts every number back the way it was.
+                ComputeSkillDamageIsolated(skill, level) {
+                    if (this.IsSkillSandbox || !this.isReady || !skill) return null;
+                    const snap = this.SnapshotCalcState();
+                    let result = null;
+                    this.IsSkillSandbox = true;
+                    try {
+                        const s = _.cloneDeep(skill);
+                        if (Number(level) > 0) s.level = Number(level);
+                        ['ranged', 'critical', 'isUnion', 'cannon', 'transWeaponDEF', 'laterformula', 'laterranged', 'halfcri']
+                            .forEach(k => { if (s[k] == null) s[k] = false; });
+                        ['VCT', 'FCT', 'CD', 'GCD', 'SpecialATK1', 'SpecialATK2', 'SpecialATK3', 'SpecialATK4', 'SpecialATK5',
+                            'SpecialATK6', 'SpecialATK7', 'SpecialATK8', 'SpecialMATK1', 'SpecialMATK2', 'SpecialMATK3', 'DamageTypeIdx']
+                            .forEach(k => { if (s[k] == null) s[k] = 0; });
+                        if (s.hitnumber == null || s.hitnumber === '') s.hitnumber = 1;
+                        this.skill = s;
+                        // Magic and fixed-element skills use their own element; neutral physical skills
+                        // keep the attack element currently selected (weapon / endow).
+                        if (s.DamageTypeIdx == 1 || Number(s.elemental) > 0) this.skilloption.AttackElementalIdx = s.elemental;
+
+                        this.CombineEquipsAttribute();  // -> onOption -> ComputStatus -> onSkillPercentChange
+
+                        const c = this.computeattribute;
+                        result = { id: s.id, name: s.name, level: s.level, type: s.DamageTypeIdx, percent: this.option.SkillPercent };
+                        if (s.DamageTypeIdx == 0) {
+                            result.min = c.SkillDamage_min; result.max = c.SkillDamage_max;
+                            result.criMin = c.SkillDamageCRI_min; result.criMax = c.SkillDamageCRI_max;
+                            result.avg = this.ComputeATKDPS(c.SkillDamage_min, c.SkillDamage_max, c.SkillDamageCRI_min, c.SkillDamageCRI_max, 1);
+                        } else if (s.DamageTypeIdx == 1) {
+                            result.min = c.matkmulti_min; result.max = c.matkmulti_max;
+                            result.avg = Math.floor((c.matkmulti_min + c.matkmulti_max) / 2);
+                        } else {
+                            result.min = result.max = result.avg = c.DragonBreathDMG;
+                        }
+                        if (!isFinite(result.avg)) result.avg = 0;
+                    } catch (e) {
+                        console.log("ComputeSkillDamageIsolated error " + e);
+                    } finally {
+                        this.RestoreCalcState(snap);
+                        this.IsSkillSandbox = false;
+                    }
+                    return result;
+                },
+                FindSkillById(skillid) {
+                    if (!skillid) return null;
+                    return this.StoreDB_JobMapedSkill.find(x => x.skill.id == skillid) ||
+                        this.DefaultDB_Skill.find(x => x.skill.id == skillid) || null;
+                },
+                // Expected auto cast damage per second = chance x triggers per second x damage per cast.
+                // Basic attack triggers use the ASPD attack rate, main skill triggers use the skill's
+                // actions per second. Skill DPS stays untouched; the sum goes to Auto Cast DPS / Total DPS.
+                ComputeAutoCast() {
+                    const c = this.computeattribute;
+                    const basicRate = c.AspdDelay > 0 ? 1 / c.AspdDelay : 0;
+                    const skillRate = Number(c.HitperSec) || 0;
+                    let basicDPS = 0, skillDPS = 0;
+                    const results = this.autocastlist.map(entry => {
+                        const chance = this.clamp(Number(entry.chance) || 0, 0, 100);
+                        const rate = entry.trigger == 'basic' ? basicRate : skillRate;
+                        const found = this.FindSkillById(entry.skillid);
+                        if (!found) return { avg: 0, dps: 0, rate: rate, missing: !!entry.skillid };
+                        const r = this.onSkillPercentChange({ calcSkill: found.skill, level: entry.level });
+                        if (!r) return { avg: 0, dps: 0, rate: rate, missing: false };
+                        r.rate = rate;
+                        r.trigger = entry.trigger;
+                        r.chance = chance;
+                        r.dps = Math.floor(r.avg * rate * chance / 100 * 100) / 100;
+                        if (entry.trigger == 'basic') basicDPS += r.dps; else skillDPS += r.dps;
+                        return r;
+                    });
+                    const skillOnlyDPS = Math.max(c.matkmulti_DPS, c.DragonBreathDMG_DPS, c.atkmulti_DPS);
+                    this.autocastresult = results;
+                    c.autocast_total_dmg = results.reduce((sum, r) => sum + (Number(r.avg) || 0), 0);
+                    c.autocast_DPS = Math.floor((basicDPS + skillDPS) * 100) / 100;
+                    c.total_DPS = Math.floor((skillOnlyDPS + c.autocast_DPS) * 100) / 100;
+                },
+                AddAutoCast() {
+                    const first = this.StoreDB_JobMapedSkill.length ? this.StoreDB_JobMapedSkill[0].skill : null;
+                    this.autocastlist.push({
+                        uid: this._uuid(), trigger: 'basic', chance: 10,
+                        skillid: first ? first.id : '', level: first ? Number(first.level) || 1 : 1,
+                    });
+                    this.AutoCastSkillSearch('');
+                    this.onSkillPercentChange();
+                },
+                RemoveAutoCast(index) {
+                    this.autocastlist.splice(index, 1);
+                    this.onSkillPercentChange();
+                },
+                onAutoCastChange() {
+                    this.onSkillPercentChange();
+                },
+                onAutoCastSkillSelect(entry) {
+                    const found = this.FindSkillById(entry.skillid);
+                    if (found) entry.level = Number(found.skill.level) || 1;
+                    this.onSkillPercentChange();
+                },
+                // Options for the auto cast skill pickers. With nothing typed: the current class's skills.
+                // While typing: the best matches from every class (name, id or class; every typed word
+                // must match), names that start with the text first.
+                AutoCastSkillSearch(query) {
+                    const q = (typeof query === 'string' ? query : '').toLowerCase().trim();
+                    const map = new Map();
+                    if (!q) {
+                        const picked = this.autocastlist.map(a => this.FindSkillById(a.skillid)).filter(Boolean);
+                        this.StoreDB_JobMapedSkill.concat(picked).forEach(x => { if (!map.has(x.skill.id)) map.set(x.skill.id, x); });
+                    } else {
+                        const words = q.split(/\s+/);
+                        const own = new Set(this.StoreDB_JobMapedSkill.map(x => x.skill.id));
+                        const scored = [];
+                        this.DefaultDB_Skill.forEach((x, idx) => {
+                            if (!this.TestMode && x.skill.intest != null) return;
+                            const name = String(x.skill.name).toLowerCase();
+                            const hay = name + ' ' + String(x.skill.id).toLowerCase() + ' ' + String(x.skill.class).toLowerCase();
+                            if (!words.every(w => hay.includes(w))) return;
+                            let score = name.startsWith(q) ? 0 : name.split(/[^a-z0-9]+/).some(p => p.startsWith(words[0])) ? 1 : name.includes(q) ? 2 : 3;
+                            if (!own.has(x.skill.id)) score += 0.5;
+                            scored.push({ x, score, idx });
+                        });
+                        scored.sort((a, b) => a.score - b.score || a.idx - b.idx);
+                        scored.slice(0, 50).forEach(e => { if (!map.has(e.x.skill.id)) map.set(e.x.skill.id, e.x); });
+                    }
+                    this.AutoCastSkillOptions = Array.from(map.values());
                 },
                 SkillFormulaReplace(f) {
                     try {
@@ -16591,7 +16907,8 @@
                     return lineEnchants;
                 },
                 getSkillDPS(){
-                    return Math.max(this.computeattribute.matkmulti_DPS,this.computeattribute.DragonBreathDMG_DPS,this.computeattribute.atkmulti_DPS);
+                    return Math.max(this.computeattribute.matkmulti_DPS,this.computeattribute.DragonBreathDMG_DPS,this.computeattribute.atkmulti_DPS)
+                        + (Number(this.computeattribute.autocast_DPS) || 0);
                 },
                 getSkillDamageAvg() {
                     if (this.skill.DamageTypeIdx === 0) {
@@ -16750,6 +17067,7 @@
                     this.$set(this.TempAllSet, 'SkillName', this.skill.name);
                     this.$set(this.TempAllSet, 'Skill', this.skill);
                     this.$set(this.TempAllSet, 'SkillOption', this.skilloption);
+                    this.$set(this.TempAllSet, 'AutoCast', this.autocastlist);
                     this.$set(this.TempAllSet, 'Option', this.option);
                     this.$set(this.TempAllSet, 'EnemyName', this.enemyattribute.name);
                     this.$set(this.TempAllSet, 'Enemy', this.enemyattribute);
@@ -16861,6 +17179,7 @@
                     return indexes;
                 },
                 onLoadAllSetSave(AllsetObject) {
+                    this.autocastlist = Array.isArray(AllsetObject.AutoCast) ? _.cloneDeep(AllsetObject.AutoCast) : [];
                     this.skill.name = AllsetObject.SkillName;
                     this.equipspartlist.forEach((item, idx) => {
                         const eqi = AllsetObject.Equip.findIndex((x) => x.id === item.id && item.id !== 'weaponcard');
@@ -16971,6 +17290,7 @@
                     this.CheckParam();
                     this.CombineEquipsAttribute();
                     this.ChangeWeapon();
+                    this.AutoCastSkillSearch('');
                     this.ClosePanel('AllSetDBDialog');
                 },
                 onSaveFileAllSetSave(_dbidx) {
@@ -19006,6 +19326,19 @@
                 },
                 StoreDB_RuneCount() {
                     return this.StoreDB_RuneFilterList.length;
+                },
+                // Auto cast picker options split by update version, in the same order as the main skill list.
+                AutoCastSkillGroups() {
+                    const order = [0, 4, 3, 2.5, 2, 1];
+                    const groups = new Map();
+                    this.AutoCastSkillOptions.forEach(x => {
+                        const ver = Number(x.skill.Version) || 0;
+                        if (!groups.has(ver)) groups.set(ver, []);
+                        groups.get(ver).push(x);
+                    });
+                    const rank = ver => { const i = order.indexOf(ver); return i < 0 ? order.length : i; };
+                    return Array.from(groups.keys()).sort((a, b) => rank(a) - rank(b) || b - a)
+                        .map(ver => ({ version: ver, items: groups.get(ver) }));
                 },
                 BuildCount() {
                     return this.AvailableClassesMetadataList.length;
